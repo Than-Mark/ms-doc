@@ -1,0 +1,104 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\setmathfont{Latin Modern Math}
+\usepackage{graphicx}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par\vspace{1mm}}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\e}{\mathbf e}
+\newcommand{\rr}{\mathbf r}
+\newcommand{\kk}{\mathbf k}
+\DeclareMathOperator{\sinc}{sinc}
+% Model source: HCprl_rev2.pdf, Eqs. (1)-(3) and Fig. 1.
+% Method: Lu et al., Chinese Physics Letters 43, 060002 (2026), kinetic/Fourier analysis.
+% Original color figures: manuscript_comparison.png and phase_diagram.png.
+% Numerical sources: hc_manuscript_test.zip and hc_phase_diagram.zip from this conversation.
+\begin{document}
+\begin{frame}[t]{Particle dynamics and the kinetic closure}
+\[
+ d\rr_i=v_0\e(\theta_i)\,dt,\qquad
+ d\theta_i=\omega_0H(P_i-P_{\rm th})\,dt+\sqrt{2D_\theta}\,dW_i .
+\]
+The joint number density satisfies $\int\rho\,d^2r\,d\theta=N$.
+\[
+ n(\rr,t)=\int_0^{2\pi}\rho(\rr,\theta,t)\,d\theta,\qquad
+ P_{\rm th}=\frac{\alpha}{\pi}n_0L_p .
+\]
+\[
+ P[\rho](\rr,\theta,t)=\frac{1}{2\pi}
+ \int_0^{d_c}\!ds\int_{-\alpha}^{\alpha}\!d\beta\,
+ n\!\left(\rr+s\e(\theta+\beta),t\right).
+\]
+Mean-field approximation: apply the switch to the continuum perception.
+\[
+ \partial_t\rho=-v_0\e(\theta)\cdot\nabla\rho
+ +D_\theta\partial_\theta^2\rho
+ -\omega_0\partial_\theta\!\left[\rho H(P[\rho]-P_{\rm th})\right].
+\]
+\vspace{1mm}
+\small $\e(\theta)=(\cos\theta,\sin\theta)$. Steric forces are omitted.
+\end{frame}
+
+\begin{frame}[t]{Continuization and the Fourier eigenvalue problem}
+\small
+\[
+ H(P-P_{\rm th})\longmapsto h_\eta(P/P_{\rm th}-1),\qquad
+ h_\eta(q)=\frac{1+\tanh(q/\eta)}{2},\quad \eta=\frac{\delta}{P_{\rm th}}.
+\]
+\[
+ \rho=\frac{n_0}{2\pi}+\varepsilon e^{\lambda t+i\kk\cdot\rr}\Phi(\theta),
+ \qquad \Phi(\theta)=\sum_{m\in\mathbb Z}a_me^{im\theta}.
+\]
+\[
+ r=\frac{d_c}{L_p},\qquad
+ \Omega_b=\omega_0h_\eta(r-1),\qquad
+ \chi_b=\frac{\omega_0}{P_{\rm th}}h_\eta'(r-1).
+\]
+\[
+ \begin{aligned}
+ \lambda a_m={}&-(D_\theta m^2+im\Omega_b)a_m
+ -\frac{iv_0k}{2}(a_{m-1}+a_{m+1})\\[-1mm]
+ &-imn_0\chi_b\kappa_m(k)a_0 .
+ \end{aligned}
+\]
+$\kappa_m(k)$: Fourier coefficients of the sensing kernel. Truncate $|m|\le M$.
+\[
+ \sigma(k)=\max_j\operatorname{Re}\lambda_j(k),\qquad
+ k_*\in\underset{k\ge0}{\operatorname{arg\,max}}\,\sigma(k).
+\]
+{\small $k_*=0$: neutral conservation mode if all $k>0$ modes decay.\\
+$\sigma(k_*)>0$ at $k_*>0$: growing finite-wavenumber perturbation.}
+\end{frame}
+
+\begin{frame}[t]{Numerical verification at the manuscript parameters}
+\noindent\includegraphics[width=\textwidth]{manuscript_comparison.png}\par
+\vspace{3mm}
+$ d_c=24,36,45$: no positive growth on the tested wavenumber range.\\[2mm]
+The particle snapshot at $d_c=36$ shows a clear honeycomb.\\[2mm]
+\textbf{The current closure does not explain that state by linear instability.}
+\vspace{3mm}
+
+{\small Checks: $k\le20$, smoothing widths, diffusivity, truncation and quadrature.}
+\end{frame}
+
+\begin{frame}[t]{Linear stability map of the smoothed closure}
+\noindent\includegraphics[width=\textwidth]{phase_diagram.png}\par
+\vspace{3mm}
+Orange: positive growth at $k_*>0$. Gray: no resolved growing mode.\\[2mm]
+The middle panel gives $k_*L_p$ within the unstable region.\\[2mm]
+Blue crosses: manuscript snapshots at $\eta=0.5$, including the honeycomb.\\[2mm]
+\textbf{This linear stability map does not reproduce the honeycomb boundary.}
+\end{frame}
+\end{document}

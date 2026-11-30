@@ -1,0 +1,145 @@
+\documentclass{article}
+% \usepackage{xeCJK}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{pdfpages}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage[numbers]{natbib}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\newtcolorbox{keybox}[1][]{
+    colback=blue!3!white,
+    colframe=blue!40!black,
+    fonttitle=\bfseries,
+    title={#1},
+    breakable
+}
+
+% \bibliographystyle{plain}
+\setlength{\parindent}{2em}
+\usepackage{geometry}
+\geometry{a4paper, left=2.54cm, right=2.54cm, top=3.18cm, bottom=3.18cm}
+
+% define reference format
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue,
+    linkbordercolor=white
+}
+
+% \title{\textbf{Dynamical Mechanisms of Hyperuniformity: \\ A General Framework for Coupled Stochastic Fields}}
+% \author{Yichen Lu}
+
+\begin{document}
+
+% \maketitle
+
+\section{Linearization of the kinetic equation}
+
+We start from the kinetic equation for the one-particle distribution function $f(\mathbf{r},\theta,t)$,
+\begin{equation}
+    \partial _tf=-v_0\hat{\mathbf{u}}\cdot \nabla f-\partial _{\theta}\left\{ \omega \left[ P \right] f \right\} +D_{\theta}\partial _{\theta}^{2}f
+\end{equation}
+and expand around the isotropic homogeneous state,
+\begin{equation}
+    f=f_0+\delta f\;,\qquad f_0=\frac{\rho _0}{2\pi}\;,\qquad \omega _0=\bar{\omega}+\chi \delta P\;,\qquad \chi =\omega _0p_{\zeta}\left( P_{\mathrm{th}}-\bar{P} \right) .
+\end{equation}
+Substituting the ansatz and keeping only linear-order terms gives
+\begin{align}
+    \partial _t\left( f_0+\delta f \right) &=-v_0\hat{\mathbf{u}}\cdot \nabla \left( f_0+\delta f \right) -\partial _{\theta}\left\{ \left( \bar{\omega}+\chi \delta P \right) \left( f_0+\delta f \right) \right\} +D_{\theta}\partial _{\theta}^{2}\left( f_0+\delta f \right)\\
+    \partial _t\delta f&=-v_0\hat{\mathbf{u}}\cdot \nabla \delta f-\partial _{\theta}\left\{ \chi f_0\delta P+\bar{\omega}\delta f \right\} +D_{\theta}\partial _{\theta}^{2}\delta f\\
+    \partial _t\delta f&=-v_0\hat{\mathbf{u}}\cdot \nabla \delta f-\chi f_0\partial _{\theta}\delta P-\bar{\omega}\partial _{\theta}\delta f+D_{\theta}\partial _{\theta}^{2}\delta f .
+\end{align}
+
+\section{Moment equations}
+
+Integrating the linearized equation over $\theta$ yields the density equation, with the polar order field defined as
+\begin{equation}
+    \partial _t\delta \rho =-v_0\nabla \cdot \delta \mathbf{w}\;,\qquad \delta \mathbf{w}=\int_0^{2\pi}{\hat{\mathbf{u}}\delta f\mathrm{d}\theta \;.}
+\end{equation}
+
+Next, multiplying the linearized equation by $\hat{\mathbf{u}}$ and integrating over $\theta$ gives the evolution equation for $\delta \mathbf{w}$:
+\begin{align}
+    \partial _t\delta f&=-v_0\hat{\mathbf{u}}\cdot \nabla \delta f-\chi f_0\partial _{\theta}\delta P-\bar{\omega}\partial _{\theta}\delta f+D_{\theta}\partial _{\theta}^{2}\delta f\\
+    \partial _t\hat{\mathbf{u}}\delta f&=-v_0\hat{\mathbf{u}}\left( \hat{\mathbf{u}}\cdot \nabla \delta f \right) -\chi f_0\hat{\mathbf{u}}\partial _{\theta}\delta P-\bar{\omega}\hat{\mathbf{u}}\partial _{\theta}\delta f+D_{\theta}\hat{\mathbf{u}}\partial _{\theta}^{2}\delta f\\
+    &\quad \mathrm{Int} \mathrm{over} \theta \notag\\
+    \partial _t\delta \mathbf{w}&=-\frac{v_0}{2}\nabla \delta \rho +\bar{\omega}\delta \mathbf{w}^{\bot}-D_{\theta}\delta \mathbf{w}+\underset{\mathcal{T}}{\underbrace{\frac{\rho _0\chi}{2\pi}\int_0^{2\pi}{\hat{\mathbf{u}}^{\bot}\delta P\mathrm{d}\theta}}}
+\end{align}
+
+The required angular integrals are evaluated as follows. For the advection term,
+\begin{align}
+    \int_0^{2\pi}{\hat{\mathbf{u}}\left( \hat{\mathbf{u}}\cdot \nabla \delta f \right) \mathrm{d}\theta}&=\int_0^{2\pi}{\hat{\mathbf{u}}\left[ \hat{\mathbf{u}}\cdot \nabla \left( \frac{\delta \rho}{2\pi}+\frac{1}{\pi}\hat{\mathbf{u}}\cdot \delta \mathbf{w} \right) \right] \mathrm{d}\theta}\\
+    &=\frac{1}{2\pi}\int_0^{2\pi}{\hat{\mathbf{u}}\left( \hat{\mathbf{u}}\cdot \nabla \delta \rho \right) \mathrm{d}\theta}+\underset{=0}{\underbrace{\frac{1}{\pi}\int_0^{2\pi}{\hat{\mathbf{u}}\left[ \hat{\mathbf{u}}\cdot \nabla \left( \hat{\mathbf{u}}\cdot \delta \mathbf{w} \right) \right] \mathrm{d}\theta}}}\\
+    &=\frac{1}{2}\nabla \delta \rho .
+\end{align}
+For the chiral response term, integration by parts gives
+\begin{align}
+    \int_0^{2\pi}{\hat{\mathbf{u}}\partial _{\theta}\delta P\mathrm{d}\theta}&=\underset{=0}{\underbrace{\hat{\mathbf{u}}\delta P}}-\int_0^{2\pi}{\hat{\mathbf{u}}^{\bot}\delta P\mathrm{d}\theta}\,\, \left( \partial _{\theta}\hat{\mathbf{u}}=\hat{\mathbf{u}}^{\bot}=\left[ -\sin \theta ,\cos \theta \right] \right)\\
+    &=-\int_0^{2\pi}{\hat{\mathbf{u}}^{\bot}\delta P\mathrm{d}\theta} .
+\end{align}
+Similarly, for the rotation term,
+\begin{equation}
+    \int_0^{2\pi}{\hat{\mathbf{u}}\partial _{\theta}\delta f\mathrm{d}\theta}=-\int_0^{2\pi}{\hat{\mathbf{u}}^{\bot}\delta f\mathrm{d}\theta}=-\delta \mathbf{w}^{\bot} .
+\end{equation}
+
+Collecting the terms, the polar order field obeys
+\begin{equation}
+    \partial _t\delta \mathbf{w}=-\frac{v_0}{2}\nabla \delta \rho +\bar{\omega}\delta \mathbf{w}^{\bot}-D_{\theta}\delta \mathbf{w}+\underset{\mathcal{T}}{\underbrace{\frac{\rho _0\chi}{2\pi}\int_0^{2\pi}{\hat{\mathbf{u}}^{\bot}\delta P\mathrm{d}\theta}}} .
+\end{equation}
+
+\section{Plane-wave ansatz and component equations}
+
+We introduce the plane-wave ansatz
+\begin{equation}
+    \delta \mathbf{w}=\left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\;,\qquad q=\left| \mathbf{q} \right|\;,\qquad \mathbf{q}=q\hat{\mathbf{x}}\;,\qquad \delta \rho =\rho _q\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\;,\qquad \delta \mathbf{w}^{\bot}=\left( -w_T\hat{\mathbf{x}}+w_L\hat{\mathbf{y}} \right) \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} .
+\end{equation}
+The divergence of $\delta \mathbf{w}$ is
+\begin{align}
+    \nabla \cdot \delta \mathbf{w}&=\nabla \cdot \left[ \left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} \right]\\
+    &=\underset{=0}{\underbrace{\left[ \nabla \cdot \left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \right] \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}}}+\left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \cdot \nabla \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\\
+    &=\left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \cdot \mathrm{i}\mathbf{q}\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\\
+    &=\mathrm{i}qw_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} .
+\end{align}
+Substituting into the density equation,
+\begin{align}
+    \partial _t\delta \rho &=-v_0\nabla \cdot \delta \mathbf{w}\\
+    s\rho _q\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}&=-\mathrm{i}v_0qw_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\\
+    s\rho _q&=-\mathrm{i}v_0qw_L .
+\end{align}
+The pressure-gradient term becomes
+\begin{equation}
+    -\frac{v_0}{2}\nabla \delta \rho =-\frac{v_0}{2}\nabla \left( \rho _q\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} \right) =-\mathrm{i}\frac{v_0q}{2}\rho _q\hat{\mathbf{x}}\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} .
+\end{equation}
+We parametrize the torque term as
+\begin{equation}
+    \mathcal{T} _{L,\mathbf{q}}=0\;,\qquad \mathcal{T} _{T,\mathbf{q}}=\mathrm{i}S\left( q \right) \delta \rho _q\;,\qquad \mathcal{T} =\left( 0,\mathrm{i}S\left( q \right) \delta \rho _q \right) \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} .
+\end{equation}
+With
+\begin{equation}
+    \partial _t\delta \mathbf{w}=s\left( w_L\hat{\mathbf{x}}+w_T\hat{\mathbf{y}} \right) \mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}} ,
+\end{equation}
+the longitudinal component gives
+\begin{align}
+    sw_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}&=-\mathrm{i}\frac{v_0q}{2}\rho _q\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}-\bar{\omega}w_T\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}-D_{\theta}w_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\\
+    \left( s+D_{\theta} \right) &=-\mathrm{i}\frac{v_0q}{2}\delta \rho -\bar{\omega}w_T ,
+\end{align}
+and the transverse component gives
+\begin{align}
+    sw_T\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}&=w_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}-D_{\theta}w_L\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}+\mathrm{i}S\left( q \right) \rho _q\mathrm{e}^{st+\mathrm{i}\mathbf{q}\cdot \mathbf{r}}\\
+    \left( s+D_{\theta} \right) &=\bar{\omega}w_L+\mathrm{i}S\left( q \right) \rho _q .
+\end{align}
+
+
+
+\end{document}
