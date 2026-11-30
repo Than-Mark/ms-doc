@@ -1,0 +1,465 @@
+\documentclass[linenumbers,twocolumn,showpacs,amsmath,amssymb,aps]{revtex4-2}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\begin{document}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{Hyperuniformity from Competing Anti-Hyperuniform Phases in a Quorum-Sensing Colloid}
+\author{Feifei Liu$^{1}$, Yichen Lu$^{1}$, Vyacheslav~R.~Misko$^{1,2}$, Yunyun Li$^{1}$ and Fabio Marchesoni$^{1}$}
+\affiliation{$^1$ MOE Key Laboratory of Advanced Micro-Structured Materials,
+School of Physics Science and Engineering,
+Tongji University, Shanghai 200092, China}
+\affiliation{$^{2}$ $\mu$Flow group, Department of Chemical Engineering, Vrije Universiteit Brussel, 1050 Brussels, Belgium}
+
+\date{\today}
+
+\begin{abstract}
+We present additional simulation data to support the conclusions of the
+manuscript entitled ``Hyperuniformity from Competing Anti-Hyperuniform Phases in a Quorum-Sensing Colloid''.
+While not essential to understand the main text, this material may
+anticipate readers' questions for more information. We also give a few
+technical details on the phenomenological data analysis presented in the
+main text.
+\end{abstract}
+\maketitle
+
+\section{Numerical integration}\label{num}
+
+We performed numerical simulations of two-dimensional suspensions of Brownian disks, each characterized by a diffusion constant $D_i$ that switches between a cold value $D_m$ and a hot value $D_M$, with $D_m<D_M$. The hot-to-cold and cold-to-hot transitions of individual disks are governed by the nonreciprocal protocol specified by Eqs.~(2) and (3) of the main text. The corresponding Langevin equations were integrated numerically using a standard Euler--Maruyama scheme \cite{Kloeden}. For numerical stability, the integration time step was kept at or below $\delta t = 10^{-3}$ \cite{ourPRL}. Statistical averages for $P(\phi)$, $\eta$, and all structure factors $S(q)$ were computed over hundreds of steady-state configurations, sampled at intervals of $500$--$1{,}000$ time units and accumulated over tens of independent random initial configurations, with the specific sampling protocol detailed in the corresponding figure captions.
+
+The characteristic length scales of the model were chosen according to the following practical criteria.
+
+(i) The disk radius $r_0$ entering the Weeks-Chandler-Andersen (WCA) potential, $V(r)$, was assumed to be much smaller than the mean interparticle separation,
+$
+l_L = \left( \frac{\pi r_0^2}{\bar{\phi}} \right)^{1/2},
+$
+so that the quasi-pointlike-particle regime is realized. We note that hyperuniformity at the QS transition remains detectable even in the absence of steric repulsion.
+
+(ii) The visual QS protocol introduces two additional length scales: the sensing range $d_c$ and the threshold-defining range $L_p$ (see the definition of $P_{\rm th}$ in Eq.~(3) of the main text). As discussed in the main text, coexistence of a hot and a cold phase requires $d_c$ to be comparable to or larger than $L_p$. For continuum density-field arguments to remain applicable, we chose $L_p \gg l_L$, so that the granular nature of the suspension does not dominate the QS mechanism.
+
+(iii) The box size $L$ is not reported explicitly in the figure captions, since it is fixed by the system size $N$, the average packing fraction $\bar{\phi}$, and the disk radius $r_0$, through the relation
+$
+\bar{\phi} = \frac{\pi r_0^2 N}{L^2}.
+$
+
+(iv) The dynamical effects of the QS protocol are controlled by the ratio $D_M/D_m$. Since the disk radius $r_0$ is held constant throughout the simulations, it is convenient to introduce a diffusion-dependent time scale,
+$
+\tau_M = \frac{l_L^2}{2D_M} = \frac{\pi r_0^2}{2D_M \bar{\phi}},
+$
+i.e., the average time a hot disk takes to diffuse over one mean interparticle distance $l_L$. To optimize computational resources, the diffusion constants $D_i$ were updated at a sampling interval $\Delta t$ chosen such that $\delta t \ll \Delta t \ll \tau_M$.
+
+In summary, once $r_0$ and $L_p \gg l_L$ are fixed, the model contains two remaining tunable length scales: the sensing range $d_c$, to be compared with $L_p$, and the mean interparticle distance $l_L$ (controlled by $\bar{\phi}$), which, at fixed $D_M$, determines the time scale $\tau_M$.
+
+
+\section{Hot-cold mixture}\label{hot_cold}
+
+As the sensing range $d_c$ increases past the threshold length $L_p$, the fraction of hot particles $\eta=N_{\rm hot}/N$ increases rapidly, and hot and cold phases, arranged in irregular domains, coexist under stationary conditions, as illustrated in Fig.~\ref{SM1}.
+
+% \begin{figure*}
+% \centering \includegraphics[width=15cm]{FigFF_SM1.pdf}
+% \caption{Configurations of the suspension of Fig.~1 of the main text for different $d_c$ and $\bar{\phi}$; hot and cold particles are depicted in red and blue, respectively. The estimate of the transition distance $d_c^*$ in Eq.~(5) of the main text is seen to fail at lower $\bar{\phi}$.}
+% \label{SM1}
+% \end{figure*}
+
+The curves of $\eta$ versus $d_c$ in Fig.~\ref{SM2} exhibit a stepwise increase from 0 (no hot disks) to 1 (all hot disks). The center of the step is located at $d_c\gtrsim L_p$ and its width is of the order of a few disk diameters $\sigma$. For $\bar{\phi}>0.1$, all curves collapse onto a universal curve irrespective of $L_p$, a behavior that sets in the continuum density-field regime $l_L\ll d_c$. We locate the hot-cold transition distance numerically as the sensing range at which $\eta=0.5$ [Fig.~\ref{SM2}(a)]. Remarkably, the value of $d_c$ thus obtained coincides with the position of the maxima of the curves plotted in Fig.~1(c) of the main text for the ratio of the peak heights of $P_{\rm tot}(\rho)$ with and without QS. This conclusion holds also for $\bar{\phi}=0.1$, where the estimate of the transition distance $d_c^*$ [Eq.~(5) of the main text] fails. This strongly links the hot-cold transition to the spatial configuration at which the two-phase mixture becomes hyperuniform.
+
+% \begin{figure}
+% \centering \includegraphics[width=8.5cm]{FigFF_SM2.pdf}
+% \caption{Hot-disk fraction $\eta=N_{\rm hot}/N$ vs.\ $d_c$ for the suspension of Fig.~1 of the main text: (a) for $L_p=120$ and different values of $\bar{\phi}$; (b) for $\bar{\phi}=0.2$ and different values of $L_p$. For $\bar{\phi}>0.1$, all curves collapse onto a universal curve irrespective of $L_p$. Vertical arrows locate the predicted transition threshold $d_c^*$. The horizontal dashed line is drawn to extrapolate the values of $d_c$ at which $\eta=0.5$ for different $L_p$.}
+% \label{SM2}
+% \end{figure}
+
+% \begin{figure*}
+% \centering \includegraphics[width=17cm]{FigFF_SM3.pdf}
+% \caption{Number-density distributions of the hot (red) and cold (blue) phases in the suspension of Fig.~1(b) of the main text, for $d_c=122$ (i.e., our analytic estimate $d_c^*$ for the crossover) and different values of $\bar{\phi}$ (see legend). All other simulation parameters are as in that figure. The vertical line denotes the average density $\rho_0=\bar{\phi}/\pi r_0^2$. The distributions in (a) are broader than in (b) and (c) because, unlike in the latter panels, for $\bar{\phi}=0.1$ the actual crossover value of $d_c$ is slightly larger than $d_c^*$ (see Fig.~1(c) of the main text) and the step of the $\eta(d_c)$ curve is broader.}
+% \label{SM3}
+% \end{figure*}
+
+
+For an {\em isotropic} configuration, the sensing function of Eq.~(3) of the main text can be written as an integral over the instantaneous local density,
+\begin{equation}
+P_i(d_c) = \int_{r<d_c} d^2r \, \frac{\rho(\mathbf{r})}{2\pi r},
+\label{eq:Pi_integral}
+\end{equation}
+where $\rho(\mathbf{r}) = \sum_j \delta(\mathbf{r} - \mathbf{r}_j)$ is the microscopic number density. Equation~\eqref{eq:Pi_integral} is exact for each configuration. Averaging over configurations, the mean density around a tagged particle placed at the origin is $\langle \rho(\mathbf{r}) \rangle = \rho_0 g(r)$, where $g(r)$ is the pair correlation function and $\rho_0=N/L^2$ is the average suspension density. Substituting into Eq.~\eqref{eq:Pi_integral} yields
+\begin{equation}
+{\bar P_i(d_c)} = \rho_0 \int_{r<d_c} \frac{g(r)}{2\pi r} \, d^2r = \rho_0 \int_{\delta_r}^{d_c} g(r)\, dr,
+\label{eq:Pi_g}
+\end{equation}
+where $d^2r = 2\pi r\,dr$. The sensing function is therefore the integral of the pair correlation function over the sensing range. The lower limit $\delta_r$ is the minimal separation imposed by the finite disk size (the hard-core diameter $\sigma=2r_0$), below which $g(r)=0$.
+
+% \begin{figure}
+% \centering \includegraphics[width=8.5cm]{FigFF_SM4.pdf}
+% \caption{Numerical tests. (a) Comparison of the stationary density distributions for the suspension of Fig.~1 of the main text, with \(\bar{\phi}=0.2\) and different fixed fractions, \(\eta=0\), \(\eta=1\), and \(\eta=0.5\), obtained without the QS protocol. (b) Pair correlation functions \(h(r)=g(r)-1\) for the suspension overall and its distinct phases for \(\bar{\phi}=0.2\). (c) Average total structure factor \(S_{\rm tot}(q)\) at \(d_c=d_c^*\). \(L\), \(N\), and \(L_p\) are increased so as to keep \(\bar{\phi}=0.16\) and \(L_p/L=0.2\) fixed. (d) Number-density variance \(\Delta^2\rho_R=\langle\rho_R^2\rangle-\langle\rho_R\rangle^2\) of the hot (red) and cold (blue) phases of the suspension of Fig.~1 of the main text, for \(d_c=d_c^*\) and  \(\bar{\phi}=0.2\), to be compared with Fig.~\ref{SM6}(b).}
+% \label{SM4}
+% \end{figure}
+
+If the suspension is sufficiently dilute that $g(r)\simeq 1$ for all $r>\delta_r$, Eq.~\eqref{eq:Pi_g} reduces to
+\begin{equation}
+{\bar P_i(d_c)} \simeq \rho_0 \int_{\delta_r}^{d_c} dr = \rho_0 (d_c - \delta_r),
+\label{eq:Pi_continuum}
+\end{equation}
+which for $\delta_r=\sigma$ is the expression reported in the main text. Equation~\eqref{eq:Pi_continuum} is therefore the $g(r)=1$ limit of the general result~\eqref{eq:Pi_g}. At higher density, \(g(r)\) develops a contact peak and damped oscillations (see, e.g., the Percus--Yevick approximation \cite{Percus1,Percus2,Percus3}), so that the integral differs from \(d_c-\delta_r\): the contact peak, \(g(r)>1\) just beyond \(\sigma\), adds a positive contribution, while the correlation hole, where \(g(r)<1\), subtracts. The oscillations average out if \(d_c\) is large compared with their period, i.e., if \(d_c\gg l_L\), which is precisely the condition for the continuum density-field regime. The integral then averages over several oscillations of \(g(r)\), and the uniform-density approximation becomes more accurate. However, the positive contact peak dominates over the correlation hole, so the integral in Eq.~\eqref{eq:Pi_continuum} is enhanced and the crossover value is shifted slightly below \(d_c^*\), as shown in Fig.~1(c) of the main text. At low density, \(g(r)\simeq 1\) beyond \(\delta_r\), so the approximation holds even for \(d_c\sim l_L\). Notice that our estimate for \(d_c^*\) remains accurate also for decreasingly small disk diameters, that is, in the absence of steric interactions (no WCA potential, \(V(r)\equiv 0\)).
+
+The identity $\delta_r=\sigma$ requires a further caveat \cite{Percus4}: $\sigma$ is the nominal diameter that sets the length scale of the WCA potential, whereas, in the absence of thermal fluctuations, the distance of closest approach of two disk centers should be set by twice the position of the potential minimum, $2r_m=2^{7/6}r_0\simeq 2.24\,r_0$, to be compared with $\sigma=2r_0$. Replacing $\delta_r$ by $2r_m$ rather than by $\sigma$ in Eq.~\eqref{eq:Pi_continuum} would make our estimate for the crossover at low densities (in particular for $\bar{\phi}=0.1$) more accurate. Furthermore, thermal fluctuations allow pairs of disks to approach closer than the center-to-center distance $2r_m$, since the Boltzmann weight of the pair separation extends below the potential minimum. In any case, the deviations of the measured crossover from the analytical estimate of Eq.~(5) of the main text are small in percentage for all simulated packing fractions, $\bar{\phi}\sim0.1\text{--}0.3$, and have been ignored in our analysis.
+
+The coexistence of a hot and a cold phase was further analyzed by computing the local number-density distribution $P(\rho)$. The results are reported in Fig.~1(b) of the main text, where no distinction is made between hot and cold particles, and in Fig.~\ref{SM3} for the two species separately. For each particle configuration, the Voronoi tessellation was constructed \cite{Voronoi}. Denoting by $A_i$ the area of the Voronoi cell associated with the $i$-th particle, the local number density is defined as $\rho_i=1/A_i$. The values of $\rho_i$ were then binned into prescribed density intervals to obtain the distribution.
+
+As discussed in the main text, the local density distributions $P_{\rm hot}(\rho)$ and $P_{\rm cold}(\rho)$ are well separated: they peak at values of $\rho$ respectively higher and lower than the average suspension density $\rho_0$, so that hot particles reside preferentially in high-density regions and cold particles in low-density regions. This is the behavior observed in our simulations under the adopted QS protocol [Eq.~(2) of the main text]. The stationary configurations reported here result from the balance of two competing mechanisms: the tendency of the QS protocol to concentrate hot particles in high-density regions, and the higher pressure that the hot phase exerts at the boundaries of its domains, owing to its higher diffusivity.
+
+As also pointed out in the main text, the total density distribution $P_{\rm tot}(\rho)$ exhibits a single maximum centered at $\rho_0$, whose width decreases to a minimum (and whose height increases to a maximum) as $d_c$ surpasses a crossover value [see Eq. (5) of the main text for an estimate] at which $\eta=0.5$ [Fig.~\ref{SM2}] and $S_{\rm tot}(q)\sim q$ [Fig.\ref{SM5}]. We interpret this observation as a signature of the ordering of the disordered suspension, and hence as evidence in support of the HU claim. Indeed, the maximum narrowing of $P_{\rm tot}(\rho)$ appears to coincide with the maximal suppression of $S_{\rm tot}(q)$ at small $q$ (see panels (c) and (d) of Fig. 1 the main text).
+
+In this regard, we notice that the density distributions obtained by setting \(\eta=0\) (all \(D_i=D_m\)) or \(\eta=1\) (all \(D_i=D_M\)) at \(t=0\) and switching off the QS protocol for \(t>0\) clearly conform to a Poisson function with average density \(\rho_0=N/L^2\) [see Fig.~1(b) of the main text], whereas for \(\eta=0.5\) the curve \(P_{\rm tot}(\rho)\) broadens [Fig.~\ref{SM4}(a)]. This effect becomes more pronounced at larger values of $\bar \phi$ (not shown). This confirms that, in the stationary regime, the cold particles, ``caged'' by the hot particles, tend to form small short-lived clumps, as pointed out in Ref.~\cite{Weber2016}. By switching the QS protocol on, we obtain the opposite effect, namely a shrinking of the distribution.
+
+
+% \begin{figure*}
+% \centering \includegraphics[width=17cm]{FigFF_SM5.pdf}
+% \caption{Average total structure factor $S_{\rm tot}(q)$ for different $d_c$ at constant packing fractions: $\bar{\phi}=0.1$ (a), $0.2$ (b), and $0.3$ (c). All other simulation parameters are as in Fig.~1 of the main text. The slopes $S_{\rm tot}\sim q$ and the Percus--Yevick prediction $S_{\rm tot}=1-2\bar{\phi}$ in (a) are drawn for reference.}
+% \label{SM5}
+% \end{figure*}
+
+
+% \begin{figure}
+% \centering \includegraphics[width=7cm]{FigFF_SM6.pdf}
+% \caption{(a) Average total structure factor $S_{\rm tot}(q)$ vs.\ $q$ at $d_c=d_c^*$ for different values of $\bar{\phi}$. (b) Corresponding number-density variance $\Delta^2\rho_R=\langle\rho_R^2\rangle-\langle\rho_R\rangle^2$. All other simulation parameters are as in Fig.~1 of the main text. The fitting parameters, namely the exponent $\alpha$ in (a) and the exponent $\beta$ and scaling length $R_0$ in (b), are reported in the relevant legends. In the inset of (a) we plot the positions $q_n$ of the peaks of $S_{\rm tot}(q)$ vs.\ their order number $n$, together with the fitting line $q_n=2\pi n/d_c$.}
+% \label{SM6}
+% \end{figure}
+
+
+\section{Hyperuniformity characterization}\label{HU}
+
+Under certain conditions, our system exhibits {\em marginal} HU, as demonstrated numerically by the scaling law $S_{\rm tot}(q\to 0)\propto q$ shown in Fig.~1(d) of the main text. However, the HU decay of $S_{\rm tot}$ for $q\to 0$ appears to be suppressed, as the curve tends to flatten for vanishingly small $q$ values.
+%below a threshold value $q_L$. A qualitative explanation for this behavior can be found in Ref.~\cite{NiSA}, where Lei \textit{et al.} examine the effects of thermal noise on their system. Their argument is general and suggests that the drop of $S_{\rm tot}$ for $q\to 0$ reaches a low plateau for $q<q_L$, with $(q_L)^2\propto D_{\rm therm}$, where $D_{\rm therm}$ is an estimate of the particle thermal diffusivity in their system, equivalent to the constant $D_{\rm tot}$ introduced in Sec.~\ref{diff}.
+One reason is of a purely numerical nature. The simulation box size \(L\) is necessarily limited, \(L=\sqrt{\pi r_0^2 N/\bar{\phi}}\), which affects the decay of \(S_{\rm tot}(q)\) for \(q\lesssim q_L\), with \(q_L=2\pi/L\) shifting to higher values as \(\bar{\phi}\) increases [Fig. \ref{SM4}(c)] \cite{Nexus}.
+
+Another reason has to do with the adopted QS protocol. Indeed, as illustrated in the inset of Fig.~\ref{SM6}(a), the oscillation crests are spaced by \(\Delta q=2\pi/d_c\), reflecting the sharp cutoff of the sensing function at \(r=d_c\); the oscillation period is therefore a direct signature of the sensing radius. On increasing \(d_c\), the peak structure of \(S_{\rm tot}(q)\) for \(q\to 0\) shifts to lower values, extending the range of validity of the power law \(S_{\rm tot}\sim q\) down to \(q\sim q_d=2\pi/d_c\), with \(q_d>q_L\). For \(q\ll q_d\), on the other hand, the same peak structure is expected to contribute a constant to \(S_{\rm tot}(q)\), which may obscure the HU signature \(S_{\rm tot}\sim q\) (see Sec.~\ref{Cr} for more details); this regime, however, is hard to fully investigate in our simulations.
+
+%Second, as $\bar{\phi}$ increases, the disk mean free path $l_L$ shortens, so that the sampling interval $\Delta t$ discussed in item (iv) of Sec.~\ref{num} should be reduced. Both increasing $L$ at constant $\bar{\phi}$ \cite{Nexus} and lowering $\Delta t$ appear to shift $q^*$ to lower values, albeit at the cost of additional computational effort.
+
+The condition for HU to emerge is that the suspension be set at the hot-cold transition. In the panels of Fig.~\ref{SM5} we plot $S_{\rm tot}(q)$ for $q\to 0$ at increasing values of the sensing radius $d_c$, at fixed $\bar{\phi}$ and $L_p$. Optimal linear behavior, $S_{\rm tot}(q\to 0)\propto q$, is obtained precisely at the transition distances examined in Sec.~\ref{hot_cold}, corresponding to the peaks of the curves displayed in Fig.~1(c) of the main text. We stress once again that these are the values of $d_c$ for which $N_{\rm hot}=N_{\rm cold}$, i.e., $\eta=0.5$ in Fig.~\ref{SM2}.
+
+Note that here too the numerical transition distance slightly exceeds the analytical estimate $d_c^*$ of Sec.~\ref{hot_cold} at $\bar{\phi}=0.1$. Away from the steps of the $\eta(d_c)$ curves of Fig.~\ref{SM2}, the suspensions relax to random uniform single-phase configurations. Accordingly, $S_{\rm tot}(q\to 0)$ approaches a constant. For single-phase configurations at $\bar{\phi}=0.1$, our data for $q\to 0$ are consistent with the leading-order Percus--Yevick result \cite{Percus1}, $S_{\rm tot}=1-2\bar{\phi}$,  which holds for vanishingly small $\bar{\phi}$.
+
+
+% \begin{figure}
+% \centering \includegraphics[width=6.5cm]{FigFF_SM7.pdf}
+% \caption{Cross structure factor $S_{\rm cross}(q)$ vs.\ $q$ at $d_c=d_c^*$ for different values of $\bar{\phi}$. All other simulation parameters are as in Fig.~1 of the main text. The fitting exponent $\alpha_{\rm cross}$ of the power law $S_{\rm cross} = q^{-\alpha_{\rm cross}}$ are reported in the relevant legends. }
+% \label{SM7}
+% \end{figure}
+
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=8cm]{FigFF_SM8.pdf}
+% \caption{Hot--cold correlation function under the optimal HU condition
+% ($d_c=50$, $d_c^*=52$; see main text for definitions) for the suspension
+% of Fig.~\ref{fig:F2}(a) at several $\bar\phi$. Insets: (a) the
+% cross-correlation decay; (b) the step at $r=d_c$. The
+% apparent $r^{-1}$ behavior at small $r$ is coincidental: indeed, we observed that the
+% small-$r$ exponent depends on $d_c$. The expected
+% negative tail for $r\gg d_c$ is detectable, albeit with large
+% statistical uncertainty at the largest $r$.}
+% \label{fig:SM8}
+% \end{figure}
+
+To make the real-space results explicit, we recall the general relation between the structure factor $S(q)$ and the variance of the number of particles $N_R$ in a window of size $R$. For a $d$-dimensional system,
+\begin{equation}
+\sigma^2(R) = \rho \, V_R \int \frac{d^d q}{(2\pi)^d} \, S(q) \, |\tilde{W}_R(q)|^2,
+\label{eq:sigma_integral}
+\end{equation}
+where $V_R \sim R^d$ and $\tilde{W}_R(q)$ is the Fourier transform of the window function. For a spherical window and \(S(q)\sim q^{\alpha}\) at small \(q\), the asymptotic behavior is that of the Torquato classification \cite{Torquato}: for \(\alpha>1\), \(\sigma^2(R)\sim R^{d-1}\); for \(\alpha=1\), \(\sigma^2(R)\sim R^{d-1}\ln R\); and for \(0<\alpha<1\), \(\sigma^2(R)\sim R^{d-\alpha}\). In two dimensions, \(\alpha=1\) gives \(\sigma^2(R)\sim R\ln R\), the Class~II marginal case. This is the scaling that applies to our total structure factor, \(S_{\rm tot}(q)\sim q\), as illustrated in Fig.~\ref{SM6}(b), where we report the simulation data for the variance of the particle number density in the window, with \(\rho_R=N_R/R^2\). For the individual components, \(S_{\rm hot}(q)\sim S_{\rm cold}(q)\sim q^{-1}\) corresponds to a negative exponent, \(\alpha=-1\), which lies outside the HU class: the structure factor diverges at small \(q\), and the number variance grows faster than the window area, i.e., \(\sigma^2(R)\sim R^3\), in agreement with the simulation data displayed in Fig.~\ref{SM4}(c). The global HU is therefore not a cancellation of growing absolute variances in real space, but the exact cancellation of the two identical \(q^{-1}\) divergences in Fourier space, which leaves the total structure factor vanishing as \(q\) --- and the total number variance scaling as \(R\ln R\).
+
+% \begin{figure*}
+% \centering \includegraphics[width=17cm]{FigFF_SM9.pdf}
+% \caption{Hot-cluster structure in the suspension of Fig.~1 of the main text at the crossover $d_c=d_c^*$, for $t=10^5$ and different values of $\bar{\phi}$. Particles are assigned to the same cluster if their mutual distance does not exceed $3\sigma$. All other simulation parameters are as in that figure. Only the hot disks are plotted, as red dots, with the cluster boundaries drawn in black. The number of disks enclosed in a cluster defines its size $s$.}
+% \label{SM9}
+% \end{figure*}
+
+
+\section{The cross-correlation function $C(r)$}\label{Cr}
+
+The cross structure factor is defined as
+\begin{equation}
+S_{\rm cross}(q) = \frac{1}{N}\left\langle
+\sum_{i\in \rm hot}\sum_{j\in \rm cold}
+e^{i\mathbf{q}\cdot(\mathbf{r}_i-\mathbf{r}_j)} \right\rangle,
+\label{eq:Scross_def}
+\end{equation}
+with $N$ the total particle number. Its real-space counterpart is the hot--cold pair correlation function
+\begin{equation}
+C(r) = \frac{1}{(2\pi)^2} \int d^2q \, S_{\rm cross}(q)\, e^{-i\mathbf{q}\cdot\mathbf{r}},
+\label{eq:C_r_def}
+\end{equation}
+where $\rho_0=N/L^2$ is the average suspension density. In the thermodynamic limit, this is equivalent to
+\begin{equation}
+C(r) = \eta(1-\eta)\, \rho_0 \bigl[g_{\rm hc}(r)-1\bigr],
+\label{eq:C_r_ghc}
+\end{equation}
+where $\eta$ and $1-\eta$ are the hot and cold species concentrations, respectively, and \(g_{\rm hc}(r)\) is the hot--cold radial distribution function. Thus \(C(r)\) measures the excess probability, per unit area and per particle, of finding a cold particle at distance \(r\) from a hot one.
+
+In practice, one histograms all hot--cold pair distances, normalizes by the ideal-gas expectation \(2\pi r\,dr\,\rho_{\rm cold}\) per hot particle, subtracts the uncorrelated background, and forms Eq.~\eqref{eq:C_r_ghc}. The resulting cross-correlation function \(C(r)\) may develop an oscillating tail, see, e.g.,  Fig. \ref{SM8}. At short distances, \(C(r)<0\): hot and cold particles are locally anti-correlated, reflecting the mutual exclusion of the two diffusivity states at the boundaries between dynamical phases, where the QS rule does not allow the two species to occupy the same region. At intermediate distances with $r \sim d_c$, \(C(r)>0\): the two species become positively correlated, an excess of one being accompanied by an excess of the other, the real-space signature of the dynamical phase separation into complementary domains, where each domain is internally enriched in one species and the two species coexist across domain boundaries.
+
+{\bf XXX} The positive decaying branch of \(C(r)\) for \(r>d_c\) is a peculiarity of the sensing function \(P_i(d_c)\) introduced in Eq.~(3) of the main text. In Fig.~\ref{SM7} we plot the cross structure factor \(S_{\rm cross}(q)\) for our suspension at the crossover \(d_c=d_c^*\). As discussed in the text, it is negative and decays as \(S_{\rm cross}(q)\sim -1/q\), with a superimposed periodic modulation of period \(2\pi/d_c\). From the power-law decay \(-1/q\) of \(S_{\rm cross}(q)\), one would expect a negative cross-correlation function \(C(r)\) decaying as \(-1/r\).
+
+However, the argument above does not account for the positive branch of \(C(r)\) starting at \(r\gtrsim d_c\). As shown next, the step in \(C(r)\) at \(r=d_c\) and the oscillations of the structure factors with period \(2\pi/d_c\) are two manifestations of the same physical feature, namely the sharp cutoff of the sensing function at the sensing radius. To make this point clear, we regard the simulation curves for $C(r)$ as the superposition of two contributions,
+\begin{equation}
+C(r) = C_0(r) + \delta C(r),
+\label{eq:superposition}
+\end{equation}
+where \(C_0(r)\sim -1/r\) is the large-$r$ inverse Fourier transform of the leading \(-1/q\) term obtained by fitting the cross structure factor \(S_{\rm cross}(q)\). The localized correction \(\delta C(r)\) is meant to mimic the cross-correlation step,
+\begin{equation}
+\delta C(r) = \Delta\,\operatorname{sgn}(r-d_c)\,e^{-|r-d_c|/\bar\sigma},
+\label{eq:deltaC}
+\end{equation}
+with \(\bar\sigma\) an appropriate step half-width. With this choice of \(\delta C(r)\) we do not claim to reproduce the numerical data, which would require a more detailed step profile; it is introduced for illustrative purposes. This is an odd step about \(r=d_c\): it jumps from \(-\Delta\) to \(+\Delta\) at \(r=d_c\), so the discontinuity in the function is \(2\Delta\).
+A jump in $\delta C(r)$, in 2D, produces a Fourier transform decaying as \(q^{-3/2}\). The oscillations have period \(2\pi/d_c\). Thus, for $q\to\infty$,
+\begin{equation}
+\delta S_{\rm cross}(q)  \simeq 4\pi \Delta\sqrt{\frac{2d_c}{\pi}}\;q^{-3/2}\cos\left(qd_c+\frac{\pi}{4}\right),
+\label{eq:large_q}
+\end{equation}
+with $\phi =\pi/4$ (and no $\bar\sigma$ dependence in leading order).
+Vice versa, at \(q=0\) the transform is finite,
+\begin{equation}
+\delta S_{\rm cross}(0) = 2\pi \Delta\,{\bar\sigma}^2\left(2-e^{-d_c/\bar\sigma}\right)>0.
+\label{eq:f0_final}
+\end{equation}
+This means that \(\delta S_{\rm cross}(0)>0\) and is proportional to \(\Delta\,\bar\sigma^2\) (for \(\bar\sigma\ll d_c\)), i.e., it vanishes in the absence of a step. In general, the exponent \(3/2\) in Eq.~(\ref{eq:large_q}) is determined by the jump alone, while the prefactor and phase depend on the exact details of the step profile. The step profile also determines the actual sign of $\delta S_{\rm cross}(0)$ in Eq.~(\ref{eq:f0_final}).
+
+This is precisely the behavior observed in Fig.~\ref{SM7} for \(S_{\rm cross}(q)\), and it explains the ``ubiquitous oscillations'' of \(S_{\rm tot}(q)\), with amplitudes decreasing with \(q\) and crests equally spaced by \(\Delta q=2\pi/d_c\), discussed above: the partial structure factors \(S_{\rm hot}(q)\) and \(S_{\rm cold}(q)\) inherit the same oscillatory structure from the features of \(g_{\rm hh}(r)\) and \(g_{\rm cc}(r)\) at \(r=d_c\), and the total structure factor is their sum. The step at \(d_c\) therefore leaves a direct, quantitative signature in the intermediate-\(q\) range, where the oscillations are most visible. It does not, however, affect the leading \(q\to 0\) behavior: the HU scaling \(S_{\rm tot}(q)\sim q\) is controlled by the cancellation of the small-\(q\) divergences of \(S_{\rm hot}\), \(S_{\rm cold}\), and \(S_{\rm cross}\), which is a statement about the large-\(r\) limit of the correlation functions, not about the step at \(d_c\).
+
+\section{Cluster dynamics}\label{diff}
+
+Even though HU sets in at the fractional crossover \(\eta\simeq 0.5\), the dynamics of the two phases are by no means exchangeable. The crossover in the partial structure factors of Fig.~2 of the main text provides further insight into the two-phase picture. At small \(q\), \(S_{\rm hot}(q) > S_{\rm cold}(q)\), because the hot phase forms extended, denser domains and therefore carries the larger long-wavelength heterogeneity; this is the regime dominated by the \(q^{-1}\) divergence and by the domain interfaces. At large \(q\), the ordering reverses and both curves seem to approach \(1\) smoothly from below [with possible corrections due to their finite packing fractions], with \(S_{\rm cold}(q) > S_{\rm hot}(q)\); since a deeper approach to \(1\) from below reflects a stronger contact peak in \(g(r)\) [see Fig. \ref{SM4}(b)], this confirms that the hot phase is the more locally correlated one, as expected from its higher density. The reversal therefore reflects the same complementary spatial organization discussed above: the hot phase is simultaneously the more heterogeneous at large scales and the more structured at short scales.
+
+The hot phase-structure curves maintain the \(q^{-1}\) slope further into the intermediate-\(q\) range before bending over towards \(1\), whereas the cold phase curves show a more pronounced knee. This is because the hot phase is the domain-forming phase: its structural features, i.e., the domain interfaces, lie on larger length scales, so the power-law regime extends to higher \(q\). The cold phase, by contrast, acquires its local structure on shorter length scales, so its structure factor departs from the \(q^{-1}\) law at a lower \(q\). This is consistent with the physical picture in which the hot particles form the large, dense domains (as shown by the density distributions of Fig. \ref{SM3}), while the cold particles populate the complementary, fragmented regions. Extended domains produce strong long-wavelength fluctuations; a fragmented background produces weaker ones.
+
+The cluster structure of the hot phase at the crossover is illustrated in Fig.~\ref{SM9}. The cluster boundaries appear highly irregular, yet their temporal dynamics is rather fast. We recall that stationary averages are taken every $2{,}000$ time units, whereas the QS protocol is updated every $\Delta t=5$. Consequently, while the cluster size distribution $P(s)$ is stationary, the shape of clusters of a given size $s$ may change rapidly in time. This is the reason why, in the text, we assumed smooth cluster boundaries and uniform density, introducing an effective cluster extension $l_c$ defined by $s\sim l_c^2$.
+
+The argument put forward in the main text to connect the hot-cluster size distribution $P(s)$ with the distribution of the persistence times of a particle inside a hot cluster, $P(\tau_p)$, assumes that the disk diffusion in the stationary regime is normal. As the system is isotropic, the particle mean-square displacement (MSD) along any direction, e.g., along the $x$-axis, is expected to grow linearly with time, $\langle \Delta x^2(t)\rangle = \langle x^2(t)\rangle - \langle x(t)\rangle^2 = 2D_{\rm tot} t$, with $D_{\rm tot}$ an appropriate effective diffusion constant. The averages here are taken over the entire ensemble of hot and cold particles. As shown in Fig.~\ref{SM10}, the numerical data confirm that diffusion in the presence of QS is normal, with an effective diffusion constant consistent with the most obvious guess $D_{\rm tot}=\langle D_i\rangle = \eta D_M + (1-\eta)D_m$, where $\eta$ is the fraction of the hot phase. For $d_c=d_c^*$, $\eta\simeq 0.5$ and $D_{\rm tot}\simeq (D_M+D_m)/2$. The data reported in the figure suggest that the dependence  of $D_{\rm tot}$ on $\bar{\phi}$, if any, is small and therefore negligible in our analysis. This is consistent with theoretical studies of Brownian hard disks that neglect hydrodynamic interactions, which find no significant density dependence in this regime \cite{Stopper}.
+
+We mentioned above that the cluster dynamics is quite fast. This is confirmed by comparing the distributions $P(s)$ and $P(\tau_p)$ for hot clusters displayed in Fig.~4 of the main text. There, we assumed that particle diffusion inside a cluster is normal, so that, for a cluster of spatial extent $l_c$, the persistence time of a particle obeys $4D_c\tau_p\sim l_c^2$. The cluster parameters $l_c$ and $s$ are directly related by $s=\pi l_c^2\rho_{\rm max}$, where $\rho_{\rm max}$ is the position of the maximum of $P_{\rm hot}(\rho)$ in Fig.~\ref{SM3}. The power laws $P(s)\sim s^{-1.5}$ and $P(\tau_p)\sim\tau_p^{-1.5}$ hold for $s\lesssim s^*$ and $\tau_p\lesssim\tau_p^*$, respectively, with $\tau_p^*$ apparently inversely proportional to $\bar{\phi}$. For $\bar{\phi}=0.1$, our numerical data give $\rho_{\rm max}=0.04$, $s^*=15$, and $\tau_p^*=90$. Substituting these values into the normal-diffusion relation above yields $D_c\simeq 0.3$, i.e., a cluster diffusion constant about three times larger than the diffusion constant $D_M$ of a free hot particle. In view of the small size of the most frequent clusters, this indicates that their formation and dissolution are largely dominated by the hot-cold transitions occurring at their boundaries.
+
+
+%
+% \begin{figure} \centering \includegraphics[width=8cm]{FigFF_SM10.pdf}
+% \caption{Particle diffusion in the suspension of Fig.~1 of the main text at the crossover $d_c=d_c^*$, for different values of $\bar{\phi}$. The average $\langle \Delta x^2(t)\rangle$ is taken over both hot and cold particles. The normal diffusion law $\langle\Delta x^2(t)\rangle=2D_{\rm tot}t$ is assumed, with the fitting parameter $D_{\rm tot}$ reported in the legends.}
+% \label{SM10}
+% \end{figure}
+
+\section{Continuum field analysis} \label{linear}
+
+The purpose of this section is to account for the HU signature of Fig.~2 of the main text. We derive the spectrum of the total density and determine when the QS protocol yields \(S_{\rm tot}(q)\sim q\) in a range of wavenumbers.
+
+\subsection*{From particle dynamics to the Dean equation}
+
+The particle model of the main text includes short-range hard-core repulsion. To simplify the derivation, we assume the particles to be pointlike, i.e., \(\bar{\phi}=0\) and \(d_c^*=L_p\), and neglect steric effects, which we expect to be negligible for the weak, long-wavelength density fluctuations about the uniform state considered here.
+
+In a 2D periodic box of side \(L\), the position \(\mathbf{r}_i(t)\) of particle \(i=1,\dots,N\) at time \(t\) obeys the It\^o dynamics
+\begin{equation}
+\begin{aligned}
+\mathrm{d}\mathbf{r}_i &= \sqrt{2D(P_i)}\,\mathrm{d}\mathbf{W}_i,\\
+D(P_i) &=
+\begin{cases}
+D_m, & P_i\le P_{\rm th},\\
+D_M, & P_i>P_{\rm th},
+\end{cases}
+\qquad D_M>D_m,
+\end{aligned}
+\label{eq:qs-particles}
+\end{equation}
+where \(\mathbf{W}_i\) are independent standard two-dimensional Wiener processes. The diffusivity \(D(P_i)\) switches from \(D_m\) to \(D_M\) when the sensed field \(P_i\) exceeds the threshold \(P_{\rm th}\). The field sensed by a tagged particle is the spatial convolution \(P=K_{d_c}*\rho\) of the density \(\rho\) with the sensing kernel
+\begin{equation}
+K_{d_c}(r)=\frac{\Theta(d_c-r)}{2\pi r},
+\label{eq:qs-kernel}
+\end{equation}
+with \(r=|\mathbf{r}|\) and \(\Theta\) the Heaviside step function. We take \(d_c<L/2\) and omit self-contributions at particle positions.
+
+\color{red}
+Let \(\rho(\mathbf{r},t)=\sum_i\delta(\mathbf{r}-\mathbf{r}_i(t))\) be the empirical number density. For a single particle, It\^o's formula gives
+\begin{equation}
+    \begin{aligned}
+        \mathrm{d}\delta \left( \mathbf{r}-\mathbf{r}_i\left( t \right) \right) =& -\nabla \delta \left( \mathbf{r}-\mathbf{r}_i\left( t \right) \right) \cdot \mathrm{d}\mathbf{r}_i\\
+        &+\nabla ^2\left[ D\left( P_i \right) \delta \left( \mathbf{r}-\mathbf{r}_i\left( t \right) \right) \right] \mathrm{d}t\\
+    \end{aligned}
+    \label{eq:qs-ito}
+\end{equation}
+Summing Eq.~\eqref{eq:qs-ito} over particles gives
+\begin{equation}
+    \begin{aligned}
+        &\mathrm{d}\rho
+            =\nabla^2[\rho D(P)]\mathrm{d}t
+            -\nabla\cdot\mathrm{d}\mathbf J,\\
+        &\mathrm{d}\mathbf J(\mathbf r,t)
+            =\sqrt{2D(P)}\sum\nolimits_{i}\delta\left( \mathbf{r}-\mathbf{r}_i\left( t \right) \right)
+            \mathrm{d}\mathbf W_i .
+    \end{aligned}
+    \label{eq:qs-current}
+\end{equation}
+Here the sensing field $P(\mathbf{r},t)$ decouples from the particle label \(i\), which is valid for the homogeneous state and weak density modulations. 
+The random current has conditional covariance
+\begin{equation}
+    \begin{aligned}
+        \left\langle\mathrm{d}J_\alpha(\mathbf r,t)
+        \mathrm{d}J_\beta(\mathbf r',t)\right\rangle
+        ={}&2\rho(\mathbf r,t)D[P(\mathbf r,t)]\\
+        &\times\delta_{\alpha\beta}\delta(\mathbf r-\mathbf r')
+        \,\mathrm{d}t .
+    \end{aligned}
+    \label{eq:qs-current-covariance}
+\end{equation}
+The spatial delta follows from \(\delta_i(\mathbf r,t)\delta_i(\mathbf r',t)=\delta(\mathbf r-\mathbf r')\delta_i(\mathbf r,t)\).
+Matching this covariance with a Gaussian vector white noise gives the formal Dean representation~\cite{Dean1996}
+\begin{equation}
+    \begin{aligned}
+        \partial_t\rho={}&\nabla^2[\rho D(P)]
+        -\nabla\cdot\!\left[\sqrt{2\rho D(P)}\,\boldsymbol\Lambda\right],\\
+    \end{aligned}
+    \label{eq:qs-dean}
+\end{equation}
+The zero-mean field \(\boldsymbol\Lambda\) satisfies
+\[
+    \langle\Lambda_\alpha(\mathbf r,t)\Lambda_\beta(\mathbf r',t')\rangle
+    =\delta_{\alpha\beta}\delta(\mathbf r-\mathbf r')\delta(t-t'),
+\]
+where angle brackets denote ensemble averages. Both terms in Eq.~\eqref{eq:qs-dean} are current divergences, so the total particle number is conserved.
+
+Wu et al. derive a stochastic density equation using a Dean-type construction, then focus on its deterministic dynamics to analyze instabilities and morphology selection \cite{Wu2026}. We retain the conserved noise term to calculate the stationary density fluctuations and the total structure factor. This allows us to explain fluctuation suppression through the balance between noise excitation and density-mode relaxation.
+\color{black}
+
+\subsection*{Derivation of the structure factor}
+
+For smooth fields, we replace \(D(P)\) in the drift and noise amplitude of Eq.~\eqref{eq:qs-dean} by an effective diffusivity. To smooth the threshold, we write the sensing field of a particle as the slow field \(P\) plus a fast fluctuation \(\zeta\), with probability density \(p_\zeta\), and we hold that distribution fixed under weak modulations of \(P\). Averaging the switch then gives
+\begin{equation}
+D_{\rm eff}(P)=D_m+(D_M-D_m)\Pr(\zeta>P_{\rm th}-P),
+\label{eq:qs-slope}
+\end{equation}
+where \(\Pr\) denotes probability with respect to \(p_\zeta\).
+
+The homogeneous background has density \(\rho_0=N/L^2\) and perception \(\bar{P}=\rho_0 d_c\). Let \(\bar{D}=D_{\rm eff}(\bar{P})\) and define the linear response slope \(g=D_{\rm eff}'(\bar{P})=(D_M-D_m)p_\zeta(P_{\rm th}-\bar{P})\), where the prime denotes differentiation with respect to \(P\). For a weak perturbation \(\delta\rho=\rho-\rho_0\), the change in the sensing field is \(\delta P=K_{d_c}*\delta\rho\). To first order, the product \(\rho D_{\rm eff}(P)\) changes by \(\bar{D}\,\delta\rho+\rho_0 g\,\delta P\). Evaluating the noise amplitude at the homogeneous state then gives
+\begin{equation}
+\begin{aligned}
+\partial_t\delta\rho={}&
+\nabla^2[\bar{D}\,\delta\rho+\rho_0 g(K_{d_c}*\delta\rho)]\\
+&-\nabla\cdot\!\left[\sqrt{2\rho_0\bar{D}}\,\boldsymbol\Lambda\right].
+\end{aligned}
+\label{eq:qs-linear}
+\end{equation}
+The first term inside the Laplacian is ordinary diffusion. The second comes from the response of the diffusivity to the sensed density. Their relative strengths therefore depend on the Fourier transform of the sensing kernel.
+
+Let \(\Omega=[-L/2,L/2)^2\) be the centered periodic cell and \(\mathbf{q}=2\pi\mathbf{n}/L\) a nonzero wavevector, with \(\mathbf{n}\) an integer pair and \(q=|\mathbf{q}|\). The Fourier amplitude is
+\begin{equation}
+\delta\rho_{\mathbf{q}} = L^{-1}\int_\Omega e^{-i\mathbf{q}\cdot\mathbf{r}}\,\delta\rho(\mathbf{r},t)\,\mathrm{d}^2r .
+\label{eq:qs-Fourier}
+\end{equation}
+The radial sensing kernel has Fourier transform
+\begin{equation}
+\widehat K_{d_c}(q)=\int_\Omega K_{d_c}(|\mathbf{r}|)\,e^{-i\mathbf{q}\cdot\mathbf{r}}\,\mathrm{d}^2r .
+\label{eq:qs-kernelFT}
+\end{equation}
+The support of the kernel lies within \(\Omega\) because \(d_c<L/2\). With the same Fourier normalization for \(\delta P_{\mathbf{q}}\), convolution gives \(\delta P_{\mathbf{q}}=\widehat K_{d_c}(q)\,\delta\rho_{\mathbf{q}}\), so Eq.~\eqref{eq:qs-linear} becomes
+\begin{equation}
+\begin{aligned}
+\partial_t\delta\rho_{\mathbf{q}}
+&=-\lambda(q)\,\delta\rho_{\mathbf{q}}+\eta_{\mathbf{q}},\\
+\lambda(q)&=q^2[\bar{D}+\rho_0 g\,\widehat K_{d_c}(q)] .
+\end{aligned}
+\label{eq:qs-modes}
+\end{equation}
+Here \(\lambda(q)\) is the mode relaxation rate and \(\eta_{\mathbf{q}}\) is the Fourier amplitude of the conserved noise in Eq.~\eqref{eq:qs-linear}. Its covariance is
+\begin{equation}
+\langle\eta_{\mathbf{q}}(t)\eta_{\mathbf{q}'}^*(t')\rangle
+=2\rho_0\bar{D}q^2\,\delta_{\mathbf{q},\mathbf{q}'}\,\delta(t-t').
+\label{eq:qs-noise}
+\end{equation}
+The superscript \(*\) denotes complex conjugation and \(\delta_{\mathbf{q},\mathbf{q}'}\) is the Kronecker delta on wavevectors. Each mode in Eq.~\eqref{eq:qs-modes} is an Ornstein--Uhlenbeck process. Applying It\^o's product rule to \(|\delta\rho_{\mathbf{q}}|^2\) leads to a scalar Lyapunov equation for \(C(q,t)=\langle|\delta\rho_{\mathbf{q}}(t)|^2\rangle\),
+\begin{equation}
+\partial_t C(q,t)=-2\lambda(q)\,C(q,t)+2\rho_0\bar{D}q^2 .
+\label{eq:qs-Lyapunov}
+\end{equation}
+For \(\lambda(q)>0\), setting \(\partial_t C=0\) gives the stationary variance \(C(q)=\rho_0\bar{D}q^2/\lambda(q)\). For \(\mathbf{q}\neq 0\), the uniform background contributes nothing to the Fourier amplitude. The total static structure factor \(S_{\rm tot}(q)\) is
+\begin{equation}
+S_{\rm tot}(q)=\frac{1}{N}\left\langle\left|\sum_j e^{-i\mathbf{q}\cdot\mathbf{r}_j}\right|^2\right\rangle=\frac{C(q)}{\rho_0}.
+\label{eq:qs-Stot}
+\end{equation}
+Substitution of the stationary variance yields
+\begin{equation}
+S_{\rm tot}(q)=\frac{\bar{D}}{\bar{D}+\rho_0 g\,\widehat K_{d_c}(q)} .
+\label{eq:qs-spectrum}
+\end{equation}
+For independent Brownian particles with constant diffusivity, \(g=0\) and \(\lambda(q)=\bar{D}q^2\). The stationary Lyapunov equation then gives \(C(q)=\rho_0\), hence \(S_{\rm tot}(q)=1\) for all nonzero modes. In the particle definition, the \(N\) self-terms each contribute one and the cross-terms average to zero for independent uniform positions. This recovers the ideal-gas normalization. When \(g\neq 0\), the sensing kernel modifies the relaxation rate, while the linearized noise retains its \(q^2\) power.
+
+\subsection*{Linear scaling at the switching threshold}
+
+The angular average of the Fourier phase is \(J_0(qr)\), a Bessel function of order zero. The radial measure cancels the \(1/r\) factor in Eq.~\eqref{eq:qs-kernel}, leaving
+\begin{equation}
+\widehat K_{d_c}(q)=\int_0^{d_c}J_0(qr)\,\mathrm{d}r
+=\frac{1}{q}\int_0^{qd_c}J_0(u)\,\mathrm{d}u ,
+\label{eq:qs-bessel}
+\end{equation}
+with \(u=qr\). For \(qd_c\gg 1\), the integral over \(u\) tends to one, hence \(\widehat K_{d_c}(q)\sim q^{-1}\). We use this result for wavelengths that remain within the continuum regime.
+
+In the point-particle approximation, the homogeneous sensing function is \(\bar{P}=\rho_0 d_c\). Thus \(d_c=L_p\) places \(\bar{P}\) at \(P_{\rm th}\). The microscopic step is discontinuous. In the smoothed response of Eq.~\eqref{eq:qs-slope}, threshold matching gives \(g=(D_M-D_m)p_\zeta(0)\), which can be large if the fast \(P\) fluctuations are narrowly distributed about zero. For example, for \(p_\zeta(z)=\epsilon^{-1}p_0(z/\epsilon)\), with \(p_0\) a fixed probability density peaked at zero and \(\epsilon\) the width scale, \(g=(D_M-D_m)p_0(0)/\epsilon\). We assume that \(\delta P\) is small on this width scale.
+
+\color{red} 
+For \(g>0\), the approximation \(\widehat K_{d_c}(q)\simeq 1/q\) gives \(\lambda(q)\simeq\bar Dq^2+\rho_0gq\). The ordinary diffusion and sensing contributions are equal at the crossover wavenumber \(q_*=\rho_0g/\bar D\). Within this approximation, sensing dominates for \(q\ll q_*\).
+\color{black}
+At \(d_c=L_p\), a separated linear regime requires \(\rho_0 g L_p/\bar{D}\gg 1\) and accessible continuum modes in the band \(L_p^{-1}\ll q\ll q_*\). In that band the sensing term dominates the relaxation rate, yielding
+\begin{equation}
+\lambda(q)\sim\rho_0 g\,q,
+\qquad
+S_{\rm tot}(q)\sim\frac{\bar{D}}{\rho_0 g}\,q .
+\label{eq:qs-scaling}
+\end{equation}
+At threshold matching, the theory thus gives \(S_{\rm tot}(q)\sim q\) in this band. The conserved noise injects fluctuations with power \(q^2\), while the sensing term makes them decay at a rate linear in \(q\).
+
+At fixed finite \(d_c\), modes with \(qd_c\ll 1\) probe the integrated kernel. In this limit \(\widehat K_{d_c}(q)\to d_c\), and Eq.~\eqref{eq:qs-spectrum} approaches the plateau \(\bar{D}/[\bar{D}+\rho_0 g d_c]\). {\bf XXX} This plateau is the \(q\to 0\) limit of the linear theory at fixed \(d_c\) and finite \(g\). The prediction for Fig.~2 concerns the scaling band above it. {\bf XXX}
+
+\begin{thebibliography}{99}
+
+%
+\bibitem{Kloeden} P.~E. Kloeden and E. Platen, {\it Numerical Solution of
+    Stochastic Differential Equations} (Springer, 1992).
+%
+\bibitem{ourPRL} P.~K. Ghosh, V.~R. Misko, F. Marchesoni, and F. Nori,
+    {\it Self-propelled Janus particles in a ratchet: Numerical simulations},
+    Phys. Rev. Lett. {\bf 110}, 268301 (2013).
+%
+\bibitem{Voronoi} A. Okabe and K. Sugihara, {\em Spatial Tessellations: Concepts and Applications of Voronoi
+    Diagrams} 2nd ed. (Wiley, New York), 2000.
+%
+\bibitem{Weber2016} S.~N. Weber, C.~A. Weber, and E. Frey, {\em Binary mixtures of particles with different diffusivities demix}, Phys. Rev. Lett. {\bf 116}, 058301 (2016).
+%
+\bibitem{Percus1} J.~K. Percus and G.~J. Yevick, {\em Analysis of classical statistical mechanics by
+    means of collective coordinates}, Phys. Rev. {\bf 110}, 1 (1958).
+%
+\bibitem{Percus2} M.~S. Wertheim, {\em Exact solution of the Percus-Yevick integral equation for hard
+    spheres}, Phys. Rev. Lett. {\bf 10}, 321 (1963).
+%
+\bibitem{Percus3} M. Adda-Bedia, E. Katzav, and D. Vella, {\em Solution of the Percus-Yevick equation for hard disks},
+    J. Chem. Phys. {\bf 128}, 184508 (2008)
+%
+\bibitem{NiSA} Q. Lei, M.~P. Ciamarra, and R. Ni, {\em Nonequilibrium strongly hyperuniform fluids of circle active particles with large local density fluctuations}, Sci. Adv. {\bf 5}, eaau7423 (2019).
+%
+\bibitem{Nexus} Y. Zhou, Q. Yin, S. Nayak, P. Bag, P.~K. Ghosh, Y. Li, and F. Marchesoni, {\em Visual quorum sensing in chiral suspensions: Hyperuniformity and edge currents}, PNAS-Nexus {\bf 4}, pgaf373 (2025).
+%
+\bibitem{Torquato} S. Torquato, {\em Hyperuniform states of matter}, Phys. Rep {\bf 745}, 1 (2018).
+%
+\bibitem{Percus4}
+    see, e.g., J.-P. Hansen and I.~R. McDonald, {\em Theory of Simple Liquids: With Applications to Soft Matter}, 4th ed. (Academic Press, Amsterdam, 2013).
+%
+\bibitem{Stopper} D. Stopper, A.~L. Thorneywork, R.~P.~A Dullens, and R. Roth, {\em Dynamical density functional theory for the dynamics of hard disks}, J. Chem. Phys. {\bf 148}, 104501 (2018).
+%
+\bibitem{Dean1996} D.~S. Dean, {\em Langevin equation for the density of a system of interacting Langevin processes}, J. Phys. A: Math. Gen. \textbf{29}, L613 (1996).
+%
+\bibitem{Wu2026} B.~Wu, Z.~Zhang, S.~Guo, H.~Zhang, and Z.~You, {\em Nonlocal sensing drives hybrid phase separation in brownian matter}, arXiv:2606.21464v1
+
+\end{thebibliography}
+
+\end{document}
+
+
+
