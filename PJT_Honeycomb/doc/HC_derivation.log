@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.12.26)  2 DEC 2026 08:25
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.12.26)  2 DEC 2026 09:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -780,33 +780,25 @@ Overfull \hbox (35.37723pt too wide) detected at line 106
 
 [3]
 
-[4]
-
-[5]
-
-[6
+[4
 
 ]
 
-[7]
-
-[8]
-
-[9] (./HC_derivation.aux)
+[5] (./HC_derivation.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `HC_derivation.out' has not changed.
-(rerunfilecheck)             Checksum: 01A37114C06ABA52FE82066D0E9345AF;2460.
+(rerunfilecheck)             Checksum: B2206DB67057E476784035A9ED3FE3A5;1187.
  ) 
 Here is how much of TeX's memory you used:
- 26562 strings out of 473832
- 504662 string characters out of 5733157
- 913774 words of memory out of 5000000
- 49194 multiletter control sequences out of 15000+600000
- 572128 words of font info for 96 fonts, out of 8000000 for 9000
+ 26452 strings out of 473832
+ 502521 string characters out of 5733157
+ 912111 words of memory out of 5000000
+ 49106 multiletter control sequences out of 15000+600000
+ 564196 words of font info for 63 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 98i,23n,101p,688b,666s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,23n,101p,458b,339s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on HC_derivation.pdf (9 pages).
+Output written on HC_derivation.pdf (5 pages).

@@ -200,344 +200,87 @@ For $q>0$, continuity gives $w_L=\mathrm i s\rho_q/(v_0q)$. Equivalently, taking
 \end{equation}
 This is exact within the polar closure. At $q=0$ the determinant gives the conserved density eigenvalue $s=0$ and the damped polar eigenvalues $-D_\theta\pm\mathrm i\bar\omega$.
 
-\begin{keybox}[Rotation signs in the supplement]
-With $\hat{\mathbf u}^{\bot}=\partial_\theta\hat{\mathbf u}$, the signs of the rotation terms are $-\bar\omega w_T$ and $+\bar\omega w_L$, as in the component equations above. SM Eq.~(15) reverses these entries while retaining $+\mathrm iS(q)\rho_q$. Its signs lead to $+CF(q)$ on the right of SM Eq.~(19). Reversing the transverse basis would also reverse the transverse sensing term and would leave the determinant invariant. The following sections track the result of the component equations and then give the derivation of the SM predictions under the printed sign.
-\end{keybox}
-
-\section{Corrected predictions for onset, wavelength, and pattern selection}
-\label{sec:hc-corrected}
-
-The corrected cubic in Eq.~\eqref{eq:hc-cubic} gives a different
-bifurcation scenario. The derivation below follows the sequence of SM
-VII.C--E: find the onset mode, determine the sensing-range criterion,
-and identify which nonlinear interactions can select a pattern.
-
-\subsection{Finite-wavelength oscillatory onset}
-
-Define the distance from the oscillatory stability boundary at each
-wavenumber as
-\begin{align}
- G(q)&=C[1-J_0(qd_c)]-BD_\theta q^2-K_H,\\
- K_H&=2D_\theta(D_\theta^2+\bar\omega^2),\qquad B=v_0^2/2 .
-\end{align}
-With $a_1=2D_\theta$ and $a_2=D_\theta^2+\bar\omega^2+Bq^2$,
-the corrected characteristic polynomial is exactly
-\begin{equation}
- P(s;q)=(s+a_1)(s^2+a_2)+G(q).
- \label{eq:hc-hopf-factor}
-\end{equation}
-For $q>0$, the coefficients of the expanded polynomial are positive.
-The Routh--Hurwitz criterion gives stability for $G(q)<0$ and an
-unstable complex-conjugate pair for $G(q)>0$. At $G(q)=0$,
-\begin{equation}
- s=-2D_\theta,\quad s=\pm\mathrm i\Omega_H(q),\qquad
- \Omega_H(q)=\sqrt{D_\theta^2+\bar\omega^2+Bq^2}.
-\end{equation}
-In particular, the instability does not emerge from the conserved
-density eigenvalue at $q=0$. The long-wavelength density decay derived
-above persists on either side of this onset. Since $G(0)=-K_H<0$
-and $G(q)\to-\infty$ at large $q$, the first crossing of
-$\max_{q>0}G(q)$ through zero occurs at a finite wavenumber $q_H$.
-For an isolated, nondegenerate maximum and a transverse parameter
-crossing, this is a finite-wavelength Hopf onset.
-
-The relationship between $G$ and the actual growth rate follows by
-differentiating Eq.~\eqref{eq:hc-hopf-factor} at
-$s=\mathrm i\Omega_H$. At fixed $a_1,a_2$,
-\begin{align}
- \left.\frac{\partial s}{\partial G}\right|_{G=0}
- &=-\frac{1}{2\mathrm i\Omega_H(a_1+\mathrm i\Omega_H)},\\
- \operatorname{Re}s
- &=\frac{G(q)}{2[a_2(q)+a_1^2]}+O(G(q)^2).
- \label{eq:hc-hopf-growth}
-\end{align}
-Thus maximizing $G$ gives the critical wavenumber at onset. Away from
-onset, the fastest-growing wavenumber should be obtained by maximizing
-the real part of the eigenvalues of the full cubic.
-
-\subsection{Wavelength selected at onset}
-
-For an interior onset in a continuous wavenumber domain,
-$G(q_H)=0$ and $G'(q_H)=0$. Since $J_0'(x)=-J_1(x)$, the second
-equation gives
-\begin{align}
- C d_c J_1(q_Hd_c)-2BD_\theta q_H&=0,\\
- \frac{J_1(x_H)}{x_H}&=2\beta,\qquad
- x_H=q_Hd_c,\qquad \beta=\frac{BD_\theta}{C d_c^2}.
- \label{eq:hc-hopf-wavenumber}
-\end{align}
-This is algebraically the same extremum equation as SM Eq.~(22).
-The common spectral balance is between the Bessel factor and the
-quadratic spatial penalty. In the corrected argument the balance
-maximizes the distance to the Hopf threshold. No slow-mode
-approximation is used.
-
-If $\beta$ is small \emph{at the crossing}, the global maximum is near
-the first minimum of $J_0$, and the expansion already derived for the
-extremum gives
-\begin{equation}
- q_Hd_c=j_{1,1}+\frac{2\beta j_{1,1}}{J_0(j_{1,1})}
-           +O(\beta^2),\qquad j_{1,1}\simeq3.8317 .
-\end{equation}
-Therefore $\lambda_H=2\pi/q_H\simeq1.64\,d_c$ in this limit. This
-is the wavelength of the critical oscillatory mode. Its identification
-with the spacing of a saturated honeycomb requires a nonlinear
-argument and a comparison using the same real-space or reciprocal-space
-observable.
-
-\subsection{Sensing-range criterion}
-
-Treating $\bar\omega$ as fixed when comparing trial susceptibilities at
-a given $d_c$, solve the neutral equation for $C$ and minimize over
-$q>0$:
-\begin{equation}
- C_{\rm H}(d_c,\bar\omega)=
- \min_{q>0}
- \frac{2D_\theta(D_\theta^2+\bar\omega^2)+BD_\theta q^2}
-      {1-J_0(qd_c)} .
- \label{eq:hc-hopf-critical-drive}
-\end{equation}
-At a specified operating point, the isotropic state is oscillatory
-unstable precisely when $C>C_{\rm H}$. In a periodic box, the
-minimization uses the allowed nonzero Fourier modes. For a sweep of
-$d_c$, evaluate both $\bar\omega(d_c)=\omega_0\eta(d_c)$ and
-$C(d_c)\propto\eta(d_c)p_\zeta(P_{\rm th}-\bar P(d_c))$ at each
-operating point. Two transverse crossings of
-$C(d_c)-C_{\rm H}(d_c,\bar\omega(d_c))$ bounding a positive interval
-would give the lower and upper edges of an oscillatory instability
-window.
-
-At fixed $D_\theta>0$, sufficiently weak response stabilizes all the
-nonzero modes because $K_H\ge2D_\theta^3$ and $1-J_0$ is bounded.
-This provides the low- and high-response limits of the window argument
-when the switching law gives weak drive at both extremes. An
-intermediate unstable interval still requires the drive to exceed
-Eq.~\eqref{eq:hc-hopf-critical-drive}. The fluctuation density or a
-measured susceptibility is needed to evaluate this condition at the
-reported simulation parameters.
-
-\subsection{Pattern selection at oscillatory onset}
-
-The critical modes have both spatial wavevectors and temporal
-frequencies. For a candidate hexagonal set write
-$\mathcal Q_H=\{\pm\mathbf q_1,\pm\mathbf q_2,\pm\mathbf q_3\}$,
-with $|\mathbf q_j|=q_H$ and $\sum_j\mathbf q_j=0$. To leading order
-the real density perturbation has the form
-\begin{equation}
- \delta\rho_1=\sum_{\mathbf k\in\mathcal Q_H}
- A_{\mathbf k}(T)\mathrm e^{\mathrm i(\mathbf k\cdot\mathbf r+\Omega_H t)}
- +\text{complex conjugate},
-\end{equation}
-where $T$ is slow time and $A_{\mathbf k}$ and $A_{-\mathbf k}$
-are independent amplitudes on the positive-frequency branch.
-Including both directions permits traveling and standing patterns.
-
-To contribute to a critical amplitude equation, a product must match
-both its wavevector and its frequency. Two critical factors have
-frequency sum $0$ or $\pm2\Omega_H$. As $\Omega_H>0$, none equals
-$\pm\Omega_H$. In particular,
-$\overline A_{\mathbf q_2}\overline A_{\mathbf q_3}$ has the
-correct wavevector for $A_{\mathbf q_1}$ but frequency
-$-2\Omega_H$. It therefore averages out of the Hopf amplitude
-equation. The phase-selection mechanism based on a real quadratic
-$\mu_2$ in SM Eq.~(S13) is specific to stationary onset.
-
-Quadratic terms still produce a mean response and second temporal
-harmonics. To compute their indirect cubic contribution, let
-$N_{2,\mathbf k,\nu}$ be the quadratic forcing coefficient with spatial
-wavevector $\mathbf k$ and temporal frequency $\nu$. For these harmonics
-the second-order correction is obtained by solving
-\begin{equation}
- \big[\mathrm i\nu I-\mathcal L(\mathbf k)\big]h_{2,\mathbf k,\nu}
- =N_{2,\mathbf k,\nu},\qquad
- \nu\in\{0,\pm2\Omega_H\}.
-\end{equation}
-Here $\mathcal L$ is the corrected linear operator. This reduction
-assumes there are no additional resonant modes. At $\mathbf k=0$ and
-$\nu=0$, solve on the fixed-total-mass subspace. The cubic normal form
-then comes from projecting $N_3[h_1]+(\mathrm dN_2[h_1])h_2$ onto
-the left Hopf eigenvectors and retaining only products with matching
-wavevector and frequency. For example,
-$A_{\mathbf k}|A_{\mathbf l}|^2$ is resonant, as is
-$A_{\mathbf l}A_{-\mathbf l}\overline A_{-\mathbf k}$ for distinct
-directions. Their coefficients are generally complex. The stability
-of rolls, standing patterns, or multidirectional oscillations requires
-evaluating the resulting coefficients and comparing the corresponding
-branches. A time-independent density modulation can also be generated
-at higher order through zero-frequency forcing, but its geometry and
-stability require calculation.
-
-The corrected polar theory therefore supplies a test for a
-wavelength-selecting oscillatory precursor. It gives no primary
-stationary bifurcation of the uniform state and does not by itself
-establish that an oscillatory precursor saturates into the honeycomb
-seen in the particle simulations.
+\textbf{
+    % \color{blue}
+    With $\hat{\mathbf u}^{\bot}=\partial_\theta\hat{\mathbf u}$, the signs of the rotation terms are $-\bar\omega w_T$ and $+\bar\omega w_L$, as in the component equations above. SM Eq.~(15) reverses these entries while retaining $+\mathrm iS(q)\rho_q$. Its signs lead to $+CF(q)$ on the right of SM Eq.~(15).
+}
+ 
 
 \clearpage
-\section*{VIII. Continuum theory of the honeycomb instability}
-To provide a rigorous and accessible foundation for the continuum field theory of the HC instability, we present a detailed, step-by-step derivation bridging the microscopic Langevin dynamics and the macroscopic dispersion relation.
 
-\subsection*{A. Coarse-graining}
-We begin with the microscopic Langevin equations for the active Janus disks:
-\begin{equation}
-\dot{\mathbf r}_i=v_0\hat{\mathbf u}(\theta_i),\qquad \dot\theta_i=\omega_i+\xi_i(t),\tag{20}
-\end{equation}
-where $\hat{\mathbf u}(\theta)=(\cos\theta,\sin\theta)$ is the propulsion direction, $\xi(t)$ denotes a zero-mean, stationary Gaussian noise with $\langle\xi(t)\xi(0)\rangle=2D_\theta\delta(t)$, and the chirality $\omega_i=\omega_0\Theta(P_i-P_{\rm th})$ is toggled by the visual QS protocol.
+\section*{Corrected version of Section VII.}
 
-To coarse-grain this into a continuum field theory, we write the corresponding Fokker--Planck (Smoluchowski) equation for the one-body probability density $f(\mathbf r,\theta,t)$:
-\begin{equation}
-\partial_t f=-v_0\hat{\mathbf u}\cdot\nabla f-\partial_\theta\{\omega[P]f\}+D_\theta\partial_\theta^2 f.\tag{21}
-\end{equation}
-Here, the sensing field $P(\mathbf r,\theta)$ is a spatial convolution of the density $\rho(\mathbf r')=\int f(\mathbf r',\theta')\,d\theta'$ with the visual cone kernel $K_\alpha$:
-\begin{equation}
-\begin{aligned}
-P(\mathbf r,\theta)&=\int d^2r'\,K_\alpha(\mathbf r'-\mathbf r;\theta)\rho(\mathbf r'),\\
-K_\alpha(\mathbf r;\theta)&=\Theta(d_c-r)\Theta(\alpha-|\phi-\theta|)/(2\pi r),
-\end{aligned}\tag{22}
-\end{equation}
-where $\phi$ is the polar angle of $\mathbf r$.
-
-To handle the sharp, discontinuous threshold $\Theta(P-P_{\rm th})$, we smooth the switching function. We assume the sensing field consists of a slow mean $\bar P$ and fast fluctuations $\zeta$ with probability density $p_\zeta$. The effective, coarse-grained chirality is then:
-\begin{equation}
-\bar\omega(\bar P)=\omega_0\Pr(\zeta>P_{\rm th}-\bar P)\equiv\omega_0\eta,\tag{23}
-\end{equation}
-where $\eta=\langle\omega\rangle/\omega_0$ is the fraction of chiral particles. The linear response (susceptibility) of the chirality to density fluctuations is:
-\begin{equation}
-\chi=\left.\frac{d\bar\omega}{dP}\right|_{\bar P}=\omega_0p_\zeta(P_{\rm th}-\bar P).\tag{24}
-\end{equation}
-
-\subsection*{B. Linear stability at the polar level}
-We seek the macroscopic equations for the density $\rho=\int f\,d\theta$ and the polarization $\mathbf w=\int\hat{\mathbf u}f\,d\theta$.
-
-\textit{Crucial physical point:} Unlike standard MIPS where the persistence length $l_\theta=v_0/D_\theta$ is much smaller than the pattern scale, here $l_\theta\gtrsim d_c$. Therefore, we cannot adiabatically eliminate the polarization $\mathbf w$. We must retain the coupled $(\rho,\mathbf w)$ dynamics [7, 8].
-
-\textit{Step 1.} We linearize Eq.~(21) around the uniform, isotropic base state $f_0=\rho_0/2\pi$, $\mathbf w_0=0$. Let $f=f_0+\delta f$. Integrating the linearized equation over $\theta$ yields the continuity equation:
-\begin{equation}
-\partial_t\delta\rho=-v_0\nabla\cdot\delta\mathbf w.\tag{S5}
-\end{equation}
-Multiplying Eq.~(21) by $\hat{\mathbf u}$ and integrating over $\theta$ yields the polarization equation. We evaluate the terms on the right-hand side of Eq.~(21) one by one:
-\begin{enumerate}
-\item Advective term: $-v_0\int\hat{\mathbf u}(\hat{\mathbf u}\cdot\nabla f)\,d\theta$. Using the polar closure $f\approx\rho/(2\pi)+\hat{\mathbf u}\cdot\mathbf w/\pi$, this gives $-(v_0/2)\nabla\rho$. In Fourier space, this is $-\mathrm i(v_0/2)\mathbf q\,\delta\rho_{\mathbf q}$.
-\item Chiral torque term: $-\int\hat{\mathbf u}\partial_\theta(\omega f)\,d\theta$. Integrating by parts and using $\partial_\theta\hat{\mathbf u}=\hat{\mathbf u}^{\perp}=(-\sin\theta,\cos\theta)$, this becomes $+\int\hat{\mathbf u}^{\perp}\omega f\,d\theta$. Linearizing $\omega=\bar\omega+\chi\delta P$, with $\bar\omega\equiv\langle\omega\rangle$, and $f=f_0+\delta f$, we obtain two contributions: (i) background chiral rotation: $\bar\omega\int\hat{\mathbf u}^{\perp}\delta f\,d\theta=\bar\omega\delta\mathbf w^\perp$. (ii) Non-reciprocal rotational drive $\mathbf T$ arising from the density-dependent chirality switch:
-\begin{equation}
-\mathbf T=\chi\int\hat{\mathbf u}^{\perp} f_0\delta P\,d\theta
-=\frac{\rho_0}{2\pi}\chi\int d\theta\,\hat{\mathbf u}^{\perp}(\theta)\delta P(\mathbf r,\theta).\tag{25}
-\end{equation}
-\item Rotational diffusion term: $D_\theta\int\hat{\mathbf u}\partial_\theta^2 f\,d\theta$. Integrating by parts twice yields $-D_\theta\int\hat{\mathbf u}f\,d\theta=-D_\theta\delta\mathbf w$.
-\end{enumerate}
-Combining these, the linearized polarization equation in real space is:
-\begin{equation}
-\partial_t\delta\mathbf w=-\frac{v_0}{2}\nabla\delta\rho+\bar\omega\delta\mathbf w^\perp+\mathbf T-D_\theta\delta\mathbf w.\tag{26}
-\end{equation}
-
-\textit{Step 2.} We transform $\mathbf T$ into Fourier space. The perturbation in the sensing field is $\delta P_{\mathbf q}(\theta)=\hat K_\alpha(\mathbf q;\theta)\delta\rho_{\mathbf q}$. Thus,
-\begin{equation}
-\mathbf T_{\mathbf q}=\frac{\rho_0}{2\pi}\chi\delta\rho_{\mathbf q}
-\int d\theta\,\hat{\mathbf u}^{\perp}(\theta)\hat K_\alpha(\mathbf q;\theta).\tag{27}
-\end{equation}
-It is simpler to first evaluate the real-space angular moment $\mathbf L(\mathbf r)=\int d\theta\,\hat{\mathbf u}^{\perp}(\theta)K_\alpha(\mathbf r;\theta)$. For a fixed $\mathbf r$ with polar angle $\phi$, the kernel restricts $\theta\in[\phi-\alpha,\phi+\alpha]$:
-\begin{equation}
-\mathbf L(\mathbf r)=\frac{\Theta(d_c-r)}{2\pi r}
-\int_{\phi-\alpha}^{\phi+\alpha}(-\sin\theta,\cos\theta)\,d\theta
-=\frac{\sin\alpha}{\pi}\frac{\Theta(d_c-r)}{r}\hat{\mathbf r}^{\perp},\tag{28}
-\end{equation}
-where $\hat{\mathbf r}^{\perp}=(-\sin\phi,\cos\phi)$.
-
-Now, we take the 2D Fourier transform of $\mathbf L(\mathbf r)$. Because the uniform base state is isotropic, the dispersion relation can only depend on the magnitude $q=|\mathbf q|$. Therefore, without loss of generality, we align our coordinate system such that the wavevector points along the $x$-axis: $\mathbf q=q\hat{\mathbf x}$. Consistent with the gradient operator $\nabla\to\mathrm i\mathbf q$ used in the continuity equation, we use the Fourier convention $e^{\mathrm i\mathbf q\cdot\mathbf r}$, which simplifies the phase factor to $\mathbf q\cdot\mathbf r=qr\cos\phi$. The Fourier transform is:
-\begin{equation}
-\hat{\mathbf L}(q)=\frac{\sin\alpha}{\pi}\int_0^{d_c}dr\int_0^{2\pi}d\phi\,e^{\mathrm iqr\cos\phi}(-\sin\phi,\cos\phi).\tag{29}
-\end{equation}
-The factor $\int_0^{2\pi}\sin\phi\,e^{\mathrm iqr\cos\phi}\,d\phi$ in the $x$-component (longitudinal) vanishes because the integrand is an odd function of $\phi$. Thus, $\hat L_x(q)=0$. The $y$-component (transverse) involves the standard Bessel integral $\int_0^{2\pi}\cos\phi\,e^{\mathrm iqr\cos\phi}\,d\phi=2\pi\mathrm iJ_1(qr)$. Therefore:
-\begin{equation}
-\hat L_y(q)=2\mathrm i\sin\alpha\int_0^{d_c}J_1(qr)\,dr.\tag{30}
-\end{equation}
-Using the identity $\int_0^x J_1(u)\,du=1-J_0(x)$, we get $\hat L_y(q)=2\mathrm i\sin\alpha[1-J_0(qd_c)]/q$. Defining the transverse drive $T_{T,q}\equiv T_{y,q}$, we obtain a purely transverse rotational drive (a 2D vector perpendicular to $\mathbf q$):
-\begin{equation}
-T_{L,q}=0,\qquad T_{T,q}=\mathrm i S(q)\delta\rho_q,\tag{31}
-\end{equation}
-where the non-reciprocal drive kernel is:
-\begin{equation}
-S(q)=\rho_0\chi\frac{\sin\alpha}{\pi}\frac{1-J_0(qd_c)}q.\tag{32}
-\end{equation}
-\textit{Physical significance:} The rotational drive is purely transverse (perpendicular to the density gradient). Crucially, for small $q$, $1-J_0(qd_c)\simeq(qd_c)^2/4$, meaning the drive contributes a term proportional to $q^2$ to the density growth rate, renormalizing the effective diffusivity. It does not produce a $q$-independent drive. As shown below, the correction increases the long-wavelength density damping. A sufficiently strong drive can instead destabilize a pair of oscillatory modes at finite wavenumber.
-
-\textit{Step 3.} We decompose $\delta\mathbf w$ into longitudinal ($w_L$, along $\mathbf q$) and transverse ($w_T$, perpendicular to $\mathbf q$) components. Note that $\delta\mathbf w^\perp=(-w_T,w_L)$. Transforming the linearized polarization equation into Fourier space (assuming modes $\propto e^{st}$), we obtain the system:
 \begin{equation}
 \begin{aligned}
 s\delta\rho&=-\mathrm i v_0 q w_L,\\
 (s+D_\theta)w_L&=-\mathrm i(v_0q/2)\delta\rho-\bar\omega w_T,\\
 (s+D_\theta)w_T&=+\bar\omega w_L+\mathrm iS(q)\delta\rho .
-\end{aligned}\tag{33}
+\end{aligned}\tag{15}
 \end{equation}
-Now, eliminating $w_L$ and $w_T$ in Eqs.~(33) yields:
+Now, eliminating $w_L$ and $w_T$ in Eqs.~(15) yields:
 \begin{equation}
-(s+D_\theta)\left[s(s+D_\theta)+\frac{v_0^2q^2}{2}\right]=-\bar\omega^2s-S(q)\bar\omega v_0q,\tag{34}
+(s+D_\theta)\left[s(s+D_\theta)+\frac{v_0^2q^2}{2}\right]=-\bar\omega^2s-S(q)\bar\omega v_0q,\tag{16}
 \end{equation}
 hence, upon expanding the left-hand side and bringing $-\bar\omega^2s$ to the left,
 \begin{equation}
-s[(s+D_\theta)^2+\bar\omega^2]+\tfrac12 v_0^2q^2(s+D_\theta)=-S(q)\bar\omega v_0q.\tag{35}
+s[(s+D_\theta)^2+\bar\omega^2]+\tfrac12 v_0^2q^2(s+D_\theta)=-S(q)\bar\omega v_0q.\tag{17}
 \end{equation}
-Substituting the expression for $S(q)$ from Eq.~(32) gives
+Substituting the expression for $S(q)$ from Eq.~(14) gives
 \begin{equation}
-S(q)\bar\omega v_0q=\left(v_0\bar\omega\rho_0\chi\frac{\sin\alpha}{\pi}\right)[1-J_0(qd_c)].\tag{36}
+S(q)\bar\omega v_0q=\left(v_0\bar\omega\rho_0\chi\frac{\sin\alpha}{\pi}\right)[1-J_0(qd_c)].\tag{18}
 \end{equation}
 Finally, defining the total non-reciprocal drive amplitude $C=v_0\bar\omega\rho_0\chi\sin\alpha/\pi$, we arrive at the cubic dispersion relation within the polar closure:
 \begin{equation}
-s[(s+D_\theta)^2+\bar\omega^2]+\tfrac12 v_0^2q^2(s+D_\theta)=-C[1-J_0(qd_c)].\tag{37}
+s[(s+D_\theta)^2+\bar\omega^2]+\tfrac12 v_0^2q^2(s+D_\theta)=-C[1-J_0(qd_c)].\tag{19}
 \end{equation}
 
 \subsection*{C. Wavelength selection at oscillatory onset}
-For the slow, diffusive branch, expanding Eq.~(37) at small $q$ gives, with $B=v_0^2/2$,
+
+For $q>0$ the cubic has positive coefficients. The Routh--Hurwitz criterion gives an unstable oscillatory pair when
 \begin{equation}
-s(q)=-\frac{BD_\theta+C d_c^2/4}{D_\theta^2+\bar\omega^2}q^2+O(q^4).\tag{38}
+G(q)\equiv C[1-J_0(qd_c)]-BD_\theta q^2-2D_\theta(D_\theta^2+\bar\omega^2)>0.\tag{21}
 \end{equation}
-For $D_\theta>0$ and $C\ge0$, long-wavelength density perturbations decay. To find the onset of instability we retain all three roots. For $q>0$ the cubic has positive coefficients. The Routh--Hurwitz criterion gives an unstable oscillatory pair when
+At $G(q)=0$, Eq.~(19) factors as $(s+2D_\theta)(s^2+D_\theta^2+\bar\omega^2+Bq^2)=0$. Since $G(0)<0$ and $G(q)\to-\infty$ at large $q$, a first crossing of $\max_{q>0}G(q)=0$ occurs at finite $q_H$, with
 \begin{equation}
-G(q)\equiv C[1-J_0(qd_c)]-BD_\theta q^2-2D_\theta(D_\theta^2+\bar\omega^2)>0.\tag{39}
-\end{equation}
-At $G(q)=0$, Eq.~(37) factors as $(s+2D_\theta)(s^2+D_\theta^2+\bar\omega^2+Bq^2)=0$. Since $G(0)<0$ and $G(q)\to-\infty$ at large $q$, a first crossing of $\max_{q>0}G(q)=0$ occurs at finite $q_H$, with
-\begin{equation}
-s=\pm\mathrm i\Omega_H,\qquad \Omega_H=\sqrt{D_\theta^2+\bar\omega^2+Bq_H^2}.\tag{40}
+s=\pm\mathrm i\Omega_H,\qquad \Omega_H=\sqrt{D_\theta^2+\bar\omega^2+Bq_H^2}.\tag{22}
 \end{equation}
 To find the critical mode in the continuum, we impose $G(q_H)=0$ and maximize $G$ by setting $G'(q_H)=0$:
 \begin{equation}
 C d_cJ_1(q_Hd_c)-2BD_\theta q_H=0
 \quad\Longrightarrow\quad
 \frac{J_1(x_H)}{x_H}=2\beta,\qquad
-x_H=q_Hd_c,\quad \beta=\frac{BD_\theta}{Cd_c^2}.\tag{41}
+x_H=q_Hd_c,\quad \beta=\frac{BD_\theta}{Cd_c^2}.\tag{23}
 \end{equation}
 If $\beta\ll1$ at onset, the global maximum lies close to the first positive zero $j_{1,1}\simeq3.8317$ of $J_1$. In this limit,
 \begin{equation}
-q_H\simeq\frac{3.83}{d_c},\qquad \lambda_H=\frac{2\pi}{q_H}\simeq1.64d_c.\tag{42}
+q_H\simeq\frac{3.83}{d_c},\qquad \lambda_H=\frac{2\pi}{q_H}\simeq1.64d_c.\tag{24}
 \end{equation}
-This wavelength belongs to the critical oscillatory mode. With the HC cell apothem fixed at $d_c/2$, the final center-to-center spacing is $d_c$. Establishing subsequent refinement would require tracking the same density peak from nucleation to saturation. Away from onset the fastest-growing mode follows from maximizing $\operatorname{Re}s$ over the roots of Eq.~(37).
+This wavelength belongs to the critical oscillatory mode. With the HC cell apothem fixed at $d_c/2$, the final center-to-center spacing is $d_c$. Establishing subsequent refinement would require tracking the same density peak from nucleation to saturation. Away from onset the fastest-growing mode follows from maximizing $\operatorname{Re}s$ over the roots of Eq.~(19).
 
-\subsection*{D. The onset window $(d_{\min},d_{\max})$}
-Linear instability of the uniform state requires the maximum linear growth rate to be positive. From Eq.~(39), the drive amplitude $C=v_0\bar\omega\rho_0\chi\sin\alpha/\pi$ must exceed
-\[
-C_H(d_c,\bar\omega)=\min_{q>0}
-\frac{2D_\theta(D_\theta^2+\bar\omega^2)+BD_\theta q^2}{1-J_0(qd_c)} .
-\]
-The drive amplitude is proportional to the product $\eta p_\zeta(P_{\rm th}-\bar P)$, where $\eta=\langle\omega\rangle/\omega_0$ is the global fractional chirality and $\chi=\omega_0p_\zeta(P_{\rm th}-\bar P)$ is the susceptibility of the chirality switch.
+\subsection*{Detailed derivations of SM Eq.~(21)}
 
-The mean sensing field in a uniform suspension is $\bar P=(\alpha/\pi)\rho_0(d_c-\delta_r)$, where $\delta_r$ is the effective minimal separation. The threshold is $P_{\rm th}=(\alpha/\pi)\rho_0L_p$. A finite window of oscillatory instability exists if $C(d_c)-C_H(d_c,\bar\omega(d_c))$ crosses zero twice and is positive between the crossings.
+% \paragraph{Equation (21).}
+Expanding the full cubic as $s^3+a_1s^2+a_2s+a_3=0$ gives
+\begin{align*}
+a_1&=2D_\theta,\\
+a_2&=D_\theta^2+\bar\omega^2+Bq^2,\\
+a_3&=BD_\theta q^2+C[1-J_0(qd_c)].
+\end{align*}
+For $q>0$, $D_\theta>0$, $B>0$, and $C\ge0$, all three coefficients
+are positive. The cubic Routh--Hurwitz criterion then gives stability
+if $a_1a_2>a_3$. The instability criterion in SM Eq.~(21) is therefore
+\begin{align*}
+G(q)&\equiv a_3-a_1a_2\\
+&=BD_\theta q^2+C[1-J_0(qd_c)]
+   -2D_\theta(D_\theta^2+\bar\omega^2+Bq^2)\\
+&=C[1-J_0(qd_c)]-BD_\theta q^2
+   -2D_\theta(D_\theta^2+\bar\omega^2)>0.
+\end{align*}
+At $G(q)=0$, the polynomial factors as $(s+a_1)(s^2+a_2)$.
+The roots are $-a_1$ and $\pm\mathrm i\sqrt{a_2}$.
+For $G(q)>0$, the Routh first column has signs $+,+,-,+$,
+so two roots lie in the right half-plane. Positive coefficients exclude
+positive real roots, so those roots form a growing complex-conjugate pair.
 
-\textit{1. Lower bound ($d_{\min}$): Threshold crossing.} If $d_c$ is too small, the mean sensing field falls below the threshold ($\bar P<P_{\rm th}$). When the particles are predominantly achiral and the response is weak, $C\to0$ and the uniform state is linearly stable. The cell-geometry estimate $d_{\min}\gtrsim2L_p+4r_0$ uses a sensing distance $d_c/2$ and an effective exclusion distance $2r_0$. It estimates a geometric threshold for a forming cell. The linear threshold of the uniform suspension is determined by Eq.~(39).
-
-\textit{2. Upper bound ($d_{\max}$): Switch saturation.} If $d_c$ is sufficiently large, the mean sensing field far exceeds the threshold ($\bar P\gg P_{\rm th}$). Nearly all particles are chiral ($\eta\to1$). Because the switch is fully activated, its linear response to density fluctuations vanishes ($d\eta/d\bar P\to0$). Consequently, $C\to0$ and the uniform suspension of circle swimmers is linearly stable. If an unstable interval exists, its upper edge occurs when $C$ falls back through $C_H$.
-
-\textit{3. Peak of the instability.} An intermediate maximum of $\eta p_\zeta$ can favor instability between the weak-response limits. Its location and the peak growth rate depend on the switching response and on the dispersion relation. Evaluating the window at the simulation parameters requires $p_\zeta$ or a measured susceptibility.
-
-\subsection*{E. Pattern selection: Why honeycomb and not stripes?}
-The linear dispersion relation (Eq.~37) selects a specific wavenumber magnitude $q_H$ at oscillatory onset, but the direction of $\mathbf q$ is arbitrary due to the rotational invariance of the uniform base state. The critical modes therefore form a continuous circle in Fourier space ($|\mathbf q|=q_H$). To determine the selected real-space pattern, we must go beyond linear stability and consider the weakly nonlinear amplitude equations governing the slow evolution of the critical mode amplitudes.
-
-Near onset, take three wavevectors satisfying $\mathbf q_1+\mathbf q_2+\mathbf q_3=0$ and $|\mathbf q_j|=q_H$. For $\mathcal Q_H=\{\pm\mathbf q_1,\pm\mathbf q_2,\pm\mathbf q_3\}$, the corresponding density perturbation is
-\begin{equation}
-\delta\rho(\mathbf r,t)=\sum_{\mathbf k\in\mathcal Q_H} A_{\mathbf k}(T)
- e^{\mathrm i(\mathbf k\cdot\mathbf r+\Omega_Ht)}+\mathrm{c.c.}+\cdots,\tag{43}
-\end{equation}
-where $T$ is slow time. The amplitudes for opposite wavevectors on the positive-frequency branch are independent. The visual QS threshold distinguishes between high-density and low-density regions, allowing quadratic terms. The three wavevectors satisfy spatial resonance, but the product of two critical modes has temporal frequency $0$ or $\pm2\Omega_H$. In particular, the product of the conjugate modes at $\mathbf q_2$ and $\mathbf q_3$ has wavevector $\mathbf q_1$ and frequency $-2\Omega_H$. It cannot directly drive the critical mode at $(\mathbf q_1,+\Omega_H)$.
-
-Quadratic terms generate zero-frequency and second-harmonic responses. In the absence of additional resonances, these responses contribute indirectly to the cubic amplitude equations. Comparing stripes with multidirectional oscillatory patterns requires the corresponding nonlinear coefficients. The simulations show a triangular lattice of depleted centers surrounded by dense walls. Whether the oscillatory instability evolves into that stationary honeycomb remains a nonlinear pattern-selection question.
 
 \end{document}
